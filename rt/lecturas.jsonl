@@ -103,3 +103,7 @@
 {"fecha": "2026-11-27", "ticker": "CASH", "nombre": "PATHWARD FINANCIAL, INC.", "acc": "0000907471-26-000063", "puntaje": 0.0154, "corte": 0.11241328349751611, "grupo": "602", "arriba": false}
 {"fecha": "2026-11-27", "ticker": "LEDS", "nombre": "SemiLEDs Corp", "acc": "0001193125-26-479479", "puntaje": -0.218, "corte": 0.232118251589626, "grupo": "367", "arriba": false}
 {"fecha": "2026-11-28", "ticker": "XFLH", "nombre": "XFLH Capital Corp", "acc": "0001185185-26-005654", "puntaje": -0.1838, "corte": -0.13412048630830956, "grupo": "677", "arriba": false}
+{"fecha": "2026-11-30", "ticker": "MATW", "nombre": "MATTHEWS INTERNATIONAL CORP", "acc": "0000063296-26-000154", "puntaje": 0.1709, "corte": 0.1808742970453197, "grupo": "33", "arriba": false}
+{"fecha": "2026-11-30", "ticker": "UTI", "nombre": "UNIVERSAL TECHNICAL INSTITUTE INC", "acc": "0001261654-26-000024", "puntaje": 0.1076, "corte": 0.17395967203050738, "grupo": "820", "arriba": false}
+{"fecha": "2026-11-30", "ticker": "NNE", "nombre": "Nano Nuclear Energy Inc.", "acc": "0001493152-26-054644", "puntaje": -0.1139, "corte": 0.029093391504346557, "grupo": "491", "arriba": false}
+{"fecha": "2026-11-30", "ticker": "ESE", "nombre": "ESCO TECHNOLOGIES INC", "acc": "0001104659-26-132741", "puntaje": 0.0141, "corte": 0.24475847677726656, "grupo": "366", "arriba": false}
