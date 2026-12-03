@@ -109,3 +109,5 @@
 {"fecha": "2026-11-30", "ticker": "ESE", "nombre": "ESCO TECHNOLOGIES INC", "acc": "0001104659-26-132741", "puntaje": 0.0141, "corte": 0.24475847677726656, "grupo": "366", "arriba": false}
 {"fecha": "2026-12-01", "ticker": "VSTS", "nombre": "Vestis Corp", "acc": "0001628280-26-076330", "puntaje": 0.1997, "corte": 0.23637597980445743, "grupo": "51", "arriba": false}
 {"fecha": "2026-12-02", "ticker": "CRNC", "nombre": "Cerence Inc.", "acc": "0001628280-26-076514", "puntaje": -0.0382, "corte": 0.23986768821332627, "grupo": "737", "arriba": false}
+{"fecha": "2026-12-03", "ticker": "BLBD", "nombre": "Blue Bird Corp", "acc": "0001589526-26-000070", "puntaje": 0.0299, "corte": 0.19465282977042178, "grupo": "371", "arriba": false}
+{"fecha": "2026-12-03", "ticker": "RGCO", "nombre": "RGC RESOURCES INC", "acc": "0001437749-26-038672", "puntaje": -0.137, "corte": 0.028098532283864143, "grupo": "492", "arriba": false}
