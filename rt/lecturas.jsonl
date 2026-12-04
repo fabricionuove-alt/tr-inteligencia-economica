@@ -111,3 +111,4 @@
 {"fecha": "2026-12-02", "ticker": "CRNC", "nombre": "Cerence Inc.", "acc": "0001628280-26-076514", "puntaje": -0.0382, "corte": 0.23986768821332627, "grupo": "737", "arriba": false}
 {"fecha": "2026-12-03", "ticker": "BLBD", "nombre": "Blue Bird Corp", "acc": "0001589526-26-000070", "puntaje": 0.0299, "corte": 0.19465282977042178, "grupo": "371", "arriba": false}
 {"fecha": "2026-12-03", "ticker": "RGCO", "nombre": "RGC RESOURCES INC", "acc": "0001437749-26-038672", "puntaje": -0.137, "corte": 0.028098532283864143, "grupo": "492", "arriba": false}
+{"fecha": "2026-12-04", "ticker": "HRL", "nombre": "HORMEL FOODS CORP /DE/", "acc": "0000048465-26-000071", "puntaje": -0.1162, "corte": 0.2761630128209932, "grupo": "20", "arriba": false}
