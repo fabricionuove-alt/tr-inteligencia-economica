@@ -16,3 +16,4 @@
 {"fecha": "2026-11-25", "lado": "compra", "ticker": "CFFN", "nombre": "Capitol Federal Financial, Inc.", "precio": 8.085, "monto": 26.05, "motivo": "Palabras +0.033 contra el corte +0.015 de su industria (SIC 603)"}
 {"fecha": "2026-11-25", "lado": "compra", "ticker": "CMP", "nombre": "COMPASS MINERALS INTERNATIONAL INC", "precio": 22.79, "monto": 26.05, "motivo": "Palabras +0.226 contra el corte +0.099 de su industria (SIC 140)"}
 {"fecha": "2026-11-27", "lado": "compra", "ticker": "SNEX", "nombre": "StoneX Group Inc.", "precio": 38.05, "monto": 26.49, "motivo": "Palabras +0.138 contra el corte +0.110 de su industria (SIC 62)"}
+{"fecha": "2026-12-09", "lado": "cambio", "ticker": "red286", "monto": 9148.16, "empresas": 402, "motivo": "plata quieta pasa a la cartera de la red #286 (sha 34ed7ec2)"}

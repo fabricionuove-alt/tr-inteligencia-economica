@@ -116,3 +116,4 @@
 {"fecha": "2026-12-08", "ticker": "SGU", "nombre": "STAR GROUP, L.P.", "acc": "0001193125-26-489707", "puntaje": -0.1473, "corte": 0.15342149235293417, "grupo": "59", "arriba": false}
 {"fecha": "2026-12-09", "ticker": "TSBK", "nombre": "TIMBERLAND BANCORP INC", "acc": "0000939057-26-000319", "puntaje": -0.1003, "corte": 0.015495323064773667, "grupo": "603", "arriba": false}
 {"fecha": "2026-12-09", "ticker": "VERU", "nombre": "VERU INC.", "acc": "0001437749-26-039188", "puntaje": -0.409, "corte": -0.12394946472892644, "grupo": "283", "arriba": false}
+{"fecha": "2026-12-09", "ticker": "SIF", "nombre": "SIFCO INDUSTRIES INC", "acc": "0001628280-26-078033", "puntaje": -0.1341, "corte": 0.13761334523250884, "grupo": "372", "arriba": false}
