@@ -64,7 +64,8 @@ Las listas de Tr no se publican mientras se juegan, para que nadie las copie. Su
 | Consenso de la élite 2025-2026 | `e73bfd76e79d7145e8cbcfcd8272bef34cfd9b3b5f7ccdc1a90ed80a49a85433` | jul-2028 / jul-2029 |
 | Tr mitad tres secciones, mitad cohetes (#96, retirada por #97) | `8cbffce0c594f309e564a74c04a9c575f5fa92661413ae1a123dabc5546dc29c` | nov-2030 (a 4 años) |
 | Picos de público con y sin venta de directivos (#84) | `97e0304d1fa13bc9a980d923ede560e91ab6da10ab493a5b30a192247c6a0caa` | nov-2027 |
-| **Tr en juego: tres secciones del 10-K + filtro #84 (365)** | `597fe03a5a63ea49121ed18835d9cc40ce2646692caf21ef1f3912ea0ecb3b44` | nov-2030 (a 4 años) |
+| Tr tres secciones del 10-K + filtro #84 (365, retirada) | `597fe03a5a63ea49121ed18835d9cc40ce2646692caf21ef1f3912ea0ecb3b44` | nov-2030 (a 4 años) |
+| **Tr en juego (v6, 9-dic-2026): red #284 = red-SPY congelada + mejora, pesos por empresa con datos de jun-2026 (490)** | `16f3f71ae6ba687584a3d4d5266279e4832850e84ae08fa3cfaaff8f30b2d1ae` | dic-2027 |
 
 ## El juego
 

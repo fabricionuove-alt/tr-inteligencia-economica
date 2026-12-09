@@ -1,4 +1,4 @@
-// La cartera de Tr: su lista congelada de 2025 (Tr con Gemma), con los pesos de su cartera Kelly, comprada el día que empezó el jugador.
+// La cartera de Tr: su lista sellada (lib/ia.json; desde el 9-dic-2026, Tr v6 = red #284 con pesos por empresa), comprada el día que empezó el jugador.
 // Devuelve sólo el valor, nunca las empresas.
 const { cierres } = require('../lib/yahoo');
 const IA = require('../lib/ia.json');
@@ -7,7 +7,7 @@ module.exports = async (req, res) => {
   const capital = Number(req.query.capital) || 10000;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(desde)) return res.status(400).json({ error: 'falta desde' });
   try {
-    const C = await cierres(IA.tickers, '2y');
+    const C = await cierres(IA.tickers, '5y');
     const hoy = new Date().toISOString().slice(0, 10);
     const fechas = [...new Set(Object.values(C).flatMap(x => x.fechas))].filter(f => f >= desde).sort();
     if (!fechas.length || fechas[fechas.length - 1] < hoy) fechas.push(hoy);
