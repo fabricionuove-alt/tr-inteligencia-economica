@@ -137,7 +137,7 @@ def cargar():
 def anotar(f, d): open(f, 'a', encoding='utf-8').write(json.dumps(d, ensure_ascii=False) + '\n')
 def valor_pos(t, p, f):
     a = ajustado_en(t, f); return p['monto'] * a / p['aj_compra'] if a else p['monto']
-CF = os.path.join(R, 'cartera286.json')
+CF = os.path.join(R, 'cartera295.json')   # desde el 9-dic-2026 a la noche: red #295 (antes cartera286.json)
 def valor_base(E, f):
     """La plata quieta: el SPY o, desde el 9-dic-2026, la cartera de la red #286."""
     v = valor_pos('SPY', E['spy'], f) if E['spy'] else 0
@@ -166,7 +166,7 @@ def ejecutar(E):
             pr = {t: ajustado_en(t, f) for t in C['tickers']}; ok = [(t, w) for t, w in zip(C['tickers'], C['pesos']) if pr[t] and serie(t).get(f)]
             sw = sum(w for _, w in ok); neto = v * (1 - COSTO_SPY) * (1 - COSTO)
             E['base'] = {t: {'monto': neto * w / sw, 'aj_compra': pr[t], 'fecha': f} for t, w in ok}; E['spy']['monto'] = 0.; E['cesta_sha'] = C['sha256']
-            anotar(OF, {'fecha': f, 'lado': 'cambio', 'ticker': 'red286', 'monto': round(v, 2), 'empresas': len(ok), 'motivo': f'plata quieta pasa a la cartera de la red #286 (sha {C["sha256"][:8]})'}); continue
+            anotar(OF, {'fecha': f, 'lado': 'cambio', 'ticker': C.get('red', 'red286'), 'monto': round(v, 2), 'empresas': len(ok), 'motivo': f'plata quieta pasa a la cartera de la red {C.get("red", "red286")} (sha {C["sha256"][:8]})'}); continue
         t = o['ticker']; c = cierre_despues(t, mom); cs = cierre_despues('SPY', mom)
         if not c or not cs or cs[0] != c[0]: quedan.append(o); continue
         f = c[0]; spy = valor_base(E, f)
