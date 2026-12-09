@@ -238,7 +238,7 @@ def correr():
         f = max(serie('SPY')); v = valor_total(E, f)
         filas = open(VF, encoding='utf-8').read().splitlines() if os.path.exists(VF) else ['fecha,valor,spy_solo,empresas']
         spy_solo = CAPITAL * (1 - COSTO_SPY) * ajustado_en('SPY', f) / ajustado_en('SPY', E['inicio'])
-        nueva = f'{f},{v:.2f},{spy_solo:.2f},{len(E["pos"])}'
+        nueva = f'{f},{v:.2f},{spy_solo:.2f},{len(set(E["pos"]) | set(E.get("base") or {}))}'
         filas = [x for x in filas if not x.startswith(f + ',')] + [nueva]
         open(VF, 'w', encoding='utf-8').write('\n'.join(filas) + '\n')
         print(f'VALOR {f}: Rt {v:.2f} | sólo SPY {spy_solo:.2f} | empresas {len(E["pos"])} | pendientes {len(E["pendientes"])}', flush=True)
