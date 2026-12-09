@@ -137,8 +137,17 @@ def cargar():
 def anotar(f, d): open(f, 'a', encoding='utf-8').write(json.dumps(d, ensure_ascii=False) + '\n')
 def valor_pos(t, p, f):
     a = ajustado_en(t, f); return p['monto'] * a / p['aj_compra'] if a else p['monto']
-def valor_total(E, f):
+CF = os.path.join(R, 'cartera286.json')
+def valor_base(E, f):
+    """La plata quieta: el SPY o, desde el 9-dic-2026, la cartera de la red #286."""
     v = valor_pos('SPY', E['spy'], f) if E['spy'] else 0
+    return v + sum(valor_pos(t, p, f) for t, p in E.get('base', {}).items())
+def escalar_base(E, k):
+    if E.get('base'):
+        for p in E['base'].values(): p['monto'] *= k
+    elif E['spy']: E['spy']['monto'] *= k
+def valor_total(E, f):
+    v = valor_base(E, f)
     return v + sum(valor_pos(t, p, f) for t, p in E['pos'].items())
 
 def ejecutar(E):
@@ -150,19 +159,27 @@ def ejecutar(E):
             if not c: quedan.append(o); continue
             E['spy'] = {'monto': CAPITAL * (1 - COSTO_SPY), 'aj_compra': c[1], 'fecha': c[0]}; E['inicio'] = c[0]
             anotar(OF, {'fecha': c[0], 'lado': 'compra', 'ticker': 'SPY', 'precio': round(c[2], 4), 'monto': CAPITAL, 'motivo': 'arranque: todo al mercado'}); continue
+        if o['lado'] == 'cesta':
+            c = cierre_despues('SPY', mom)
+            if not c: quedan.append(o); continue
+            f = c[0]; v = valor_base(E, f); C = json.load(open(CF, encoding='utf-8'))
+            pr = {t: ajustado_en(t, f) for t in C['tickers']}; ok = [(t, w) for t, w in zip(C['tickers'], C['pesos']) if pr[t] and serie(t).get(f)]
+            sw = sum(w for _, w in ok); neto = v * (1 - COSTO_SPY) * (1 - COSTO)
+            E['base'] = {t: {'monto': neto * w / sw, 'aj_compra': pr[t], 'fecha': f} for t, w in ok}; E['spy']['monto'] = 0.; E['cesta_sha'] = C['sha256']
+            anotar(OF, {'fecha': f, 'lado': 'cambio', 'ticker': 'red286', 'monto': round(v, 2), 'empresas': len(ok), 'motivo': f'plata quieta pasa a la cartera de la red #286 (sha {C["sha256"][:8]})'}); continue
         t = o['ticker']; c = cierre_despues(t, mom); cs = cierre_despues('SPY', mom)
         if not c or not cs or cs[0] != c[0]: quedan.append(o); continue
-        f = c[0]; spy = valor_pos('SPY', E['spy'], f)
+        f = c[0]; spy = valor_base(E, f)
         if o['lado'] == 'compra' and t not in E['pos']:
             monto = min(valor_total(E, f) / N_POS, spy)
             if monto < 1: continue
-            E['spy']['monto'] *= (spy - monto) / spy                       # vende SPY
+            escalar_base(E, (spy - monto) / spy)                            # vende de la plata quieta
             neto = monto * (1 - COSTO_SPY) * (1 - COSTO)
             E['pos'][t] = {'id': o['id'], 'monto': neto, 'aj_compra': c[1], 'fecha': f}
             anotar(OF, {'fecha': f, 'lado': 'compra', 'ticker': t, 'nombre': o.get('nombre'), 'precio': round(c[2], 4), 'monto': round(monto, 2), 'motivo': o['motivo']})
         elif o['lado'] == 'venta' and t in E['pos']:
             v = valor_pos(t, E['pos'][t], f); neto = v * (1 - COSTO) * (1 - COSTO_SPY)
-            E['spy']['monto'] *= (spy + neto) / spy if spy > 0 else 1
+            escalar_base(E, (spy + neto) / spy if spy > 0 else 1)
             anotar(OF, {'fecha': f, 'lado': 'venta', 'ticker': t, 'nombre': o.get('nombre'), 'precio': round(c[2], 4), 'monto': round(v, 2),
                         'resultado': round(v / (E['pos'][t]['monto']) - 1, 4), 'motivo': o['motivo']})
             del E['pos'][t]
@@ -176,8 +193,8 @@ def deslistadas(E):
         s = serie(t); ult = max(s) if s else None
         dias = sum(1 for f in serie('SPY') if ult is None or f > ult)
         if dias >= 10:
-            v = valor_pos(t, E['pos'][t], ult or hoy) * (1 - COSTO); spy = valor_pos('SPY', E['spy'], hoy)
-            E['spy']['monto'] *= (spy + v) / spy
+            v = valor_pos(t, E['pos'][t], ult or hoy) * (1 - COSTO); spy = valor_base(E, hoy)
+            escalar_base(E, (spy + v) / spy)
             anotar(OF, {'fecha': hoy, 'lado': 'venta', 'ticker': t, 'monto': round(v, 2), 'motivo': f'dejó de cotizar (último precio {ult})'}); del E['pos'][t]
 
 def control():
@@ -212,6 +229,9 @@ def correr():
         if not arriba and t in E['pos']: E['pendientes'].append({'lado': 'venta', 'ticker': t, 'nombre': nom, 'motivo': 'nuevo 10-K: ' + motivo, 'decidido': ahora().isoformat()})
     if not cortado: E['desde_dia'] = (ahora().date() - dt.timedelta(days=1)).isoformat()   # ayer otra vez: su índice sale a la noche
     E['leidos'] = E['leidos'][-20000:]
+    if E['spy'] and os.path.exists(CF):
+        sha = json.load(open(CF, encoding='utf-8'))['sha256']
+        if E.get('cesta_sha') != sha and not any(o['lado'] == 'cesta' for o in E['pendientes']): E['pendientes'].append({'lado': 'cesta', 'decidido': ahora().isoformat()})
     ejecutar(E)
     if E['spy']:
         deslistadas(E)
