@@ -117,3 +117,7 @@
 {"fecha": "2026-12-09", "ticker": "TSBK", "nombre": "TIMBERLAND BANCORP INC", "acc": "0000939057-26-000319", "puntaje": -0.1003, "corte": 0.015495323064773667, "grupo": "603", "arriba": false}
 {"fecha": "2026-12-09", "ticker": "VERU", "nombre": "VERU INC.", "acc": "0001437749-26-039188", "puntaje": -0.409, "corte": -0.12394946472892644, "grupo": "283", "arriba": false}
 {"fecha": "2026-12-09", "ticker": "SIF", "nombre": "SIFCO INDUSTRIES INC", "acc": "0001628280-26-078033", "puntaje": -0.1341, "corte": 0.13761334523250884, "grupo": "372", "arriba": false}
+{"fecha": "2026-12-10", "ticker": "DLHC", "nombre": "DLH Holdings Corp.", "acc": "0001628280-26-078195", "puntaje": 0.2554, "corte": 0.3157093926519055, "grupo": "736", "arriba": false}
+{"fecha": "2026-12-10", "ticker": "HNNA", "nombre": "HENNESSY ADVISORS INC", "acc": "0001437749-26-039250", "puntaje": -0.0366, "corte": 0.12283488939097244, "grupo": "628", "arriba": false}
+{"fecha": "2026-12-10", "ticker": "JACK", "nombre": "JACK IN THE BOX INC", "acc": "0000807882-26-000110", "puntaje": 0.3072, "corte": 0.3362007418686994, "grupo": "581", "arriba": false}
+{"fecha": "2026-12-10", "ticker": "ASYS", "nombre": "AMTECH SYSTEMS INC", "acc": "0000720500-26-000015", "puntaje": 0.1465, "corte": 0.24231606569641626, "grupo": "355", "arriba": false}
