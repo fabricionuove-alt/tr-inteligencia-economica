@@ -109,7 +109,7 @@ if __name__ == '__main__':
             if not len(tem): continue
             print(f'  etapa 1 año {a}: KL {etapa1(a):.2e}', flush=True); acc = {j: 0 for j in tem}; IG = {}
             for sd in range(1, NSEM + 1):
-                t0 = time.time(); red, hist = entrena(trm, vam, lam, 28400 + sd)
+                t0 = time.time(); red, hist = entrena(trm, vam, lam, int(os.environ.get('SEED0', '28400')) + sd)
                 with torch.no_grad():
                     for j in tem: acc[j] = acc[j] + pesos(red, j)[3].numpy() / NSEM
                 red.eval()

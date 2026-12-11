@@ -2909,3 +2909,32 @@ Nada cambia en Tr/Rt sin decisión de Fabri. No se borra ni se sobreescribe nada
 - **#297 contra el Nasdaq:** −0,89 [−5,65 +3,86]. No le gana: comprar el Nasdaq-100 dio lo mismo o algo más en 2017-2026.
 - La red no es el Nasdaq: correlación de los activos 0,32 y beta 0,37. Lo que agrega por encima de esa mezcla es +2,89 [−0,77 +6,85], p 0,066, no significativo.
 - **Lectura honesta:** en este período la ventaja de la red sobre el SPY no supera a la de comprar el Nasdaq-100. Ojo: elegir el Nasdaq como vara después de saber que le fue bien también es mirar para atrás.
+
+#302 PRERREGISTRO (11-12, antes de correr). **Entrenar la red para ganarle al Nasdaq-100, no al SPY.**
+- Mismos datos (`datos297.npz`), pero el peso de referencia de cada mes es el Nasdaq-100 aprox. de #301: 99 % en sus 100 empresas por valor y 1 % repartido en el resto, por valor, para que el logaritmo exista.
+- La etapa 1 copia esa referencia y la red aprende a apartarse de ella. Misma red, λ 5, 5 semillas, ensayo plantado primero.
+- Se mide la ganancia contra el Nasdaq-100 aprox., con costos.
+- **Regla:**
+  - si da ≥ +2 por año en 2017-2026 con p < 0,05, la red agrega algo más allá de apostar a tecnología;
+  - si no, para un inversor comprar el Nasdaq-100 hace lo mismo.
+- Tr/Rt no cambian sin decisión de Fabri.
+#302, variantes (fijadas antes de correr): 302a = λ 5 (ensayo + real); 302b = λ 2, más agresiva (ensayo + real). Misma regla para cada una (≥ +2 contra el Nasdaq-100 aprox., p < 0,05); con dos variantes, la que pase tiene que repetirse antes de adoptarla.
+
+**Resultado #300 (11-12-2026).** Referencia #297: +5,09.
+- **300G, sólo precios:** −0,33 [−0,71 −0,09]; el ensayo da +0,48, porque la señal plantada no está en los precios. Sin los balances la red no gana nada.
+- **300E, sin precios:** +4,72 [+0,04 +9,13] p 0,024; ensayo +10,25.
+- **300F, sin directivos ni fallas de entrega:** +4,22 [+0,76 +7,76] p 0,008; ensayo +11,05.
+- **Lectura:** la ventaja sale de los balances que las empresas presentan a la SEC. Sacar los precios o los directivos la baja menos de 1,5 puntos, así que según la regla «no importan».
+
+#302, variantes c y d (fijadas antes de correr, mismos datos contra el Nasdaq-100 y misma regla): 302c = apuestas el doble de grandes (tope de g ±6), λ 5, ensayo + real; 302d = λ 5 con 20 semillas, sólo real.
+
+**Resultado #302 a y b (11-12-2026), contra el Nasdaq-100 aprox., con costos:**
+- **302a (λ 5):** ensayo +5,22; real **+1,25** [−2,03 +4,80] p 0,23. No pasa.
+- **302b (λ 2):** ensayo +6,53; real **+3,98** [−0,20 +8,87] p 0,033; 2021-2026 +2,79. **Pasa la regla** (≥ +2, p < 0,05). El intervalo apenas toca el cero y depende de 2020-2021 (+16 y +14); 2024 da −7,4.
+- **Según lo fijado, se repite antes de adoptarla:** **302b-rep** = λ 2 con otras 5 semillas (28401-05 → 38401-05), sólo real. Para confirmarse tiene que dar ≥ +2 y p < 0,05 otra vez.
+- **302b-rep (otras 5 semillas):** +2,87 [−1,38 +7,70] p 0,10; 2021-2026 +1,10. **No confirma:** p > 0,05.
+- Las 10 semillas juntas (dato aparte): +3,41 [−0,80 +8,26] p 0,061; 2021-2026 +1,93.
+- **Lectura:** contra el Nasdaq-100 la red da positivo las dos veces (+4,0 y +2,9), pero no alcanza para descartar que sea suerte. Depende de 2020-2021, y en 2024 pierde entre 7 y 12 puntos. No se adopta.
+- **302c (apuestas ×2, λ 5):** ensayo +5,35; real +1,71 [−2,21 +6,18] p 0,21. No pasa.
+- **302d (λ 5, 20 semillas):** +1,49 [−1,93 +5,32] p 0,21. No pasa.
+- **Cierre de #302:** ninguna variante le gana al Nasdaq-100 de forma confirmada. La mejor (λ 2) da +2,9 a +4,0, y con 10 semillas +3,41, p 0,06. Todas pierden entre 7 y 15 puntos en 2024, el año de Nvidia.
