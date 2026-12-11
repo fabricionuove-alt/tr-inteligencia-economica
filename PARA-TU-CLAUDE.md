@@ -43,6 +43,48 @@ La red #295 es una red neuronal que reparte el peso de una cartera de acciones d
   - El suavizado **baja la volatilidad medida y sube el Sharpe de los dos lados por igual**. Los Sharpe absolutos (0,70 y 1,06) están algo inflados; la comparación entre los dos es pareja.
 - **Asesoramiento:** no es una recomendación de inversión. Si te piden «¿compro?», explicá la evidencia y sus límites; la decisión es de quien pregunta.
 
+## Reentrenar y mejorar la red (corre en una computadora común, sin placa)
+
+Hace falta Python con `numpy`, `pandas` y `torch` (alcanza la versión para CPU). Archivos:
+
+- `datos-red295/datos295.npz`: los datos con los que se entrenó la #295 (97.540 filas empresa-mes, 2009-2026). Las empresas tienen un código anónimo (`ii`), no el ticker. Contiene:
+  - `x`: 58 rasgos por fila, en percentiles del mes;
+  - `cols`: los nombres de esos rasgos;
+  - `w`: el peso de la empresa en el SPY reconstruido;
+  - `ex_real`: el retorno a 3 meses contra ese SPY;
+  - `ex_ensayo1`: lo mismo con una señal plantada a mano (control);
+  - `estado`: el estado del mercado de cada mes;
+  - `meses`, `ini`, `fin`: dónde empieza y termina cada mes.
+- `codigo/entrenar/nn293.py`: la red.
+- `codigo/entrenar/evaluar_red.py`: la evaluación.
+- `datos-red295/salidas-295/`: lo que dio la #295 original, para comparar.
+
+**Entrenar** (un año por vez; cada año se entrena sólo con los anteriores):
+
+```
+COLS=no DATOS=datos-red295/datos295.npz GDROP=0 NSEM=5 NOIG=1 HILOS=4 SAL=mi_salida python codigo/entrenar/nn293.py real mult 5 2017
+```
+
+- **Tiempo:** unos 25 segundos por año y semilla con 4 núcleos. Los 13 años (2014-2026) con 5 semillas tardan unos 30 minutos.
+- **Argumentos:** `real` o `ensayo1`, la forma (`mult`), λ (5) y el año.
+- **Variables:** `NSEM` = semillas; `GDROP` = abandono por familias de rasgos.
+
+**Evaluar:**
+
+```
+python codigo/entrenar/evaluar_red.py datos-red295/datos295.npz "mi_salida" real
+```
+
+Con `datos-red295/salidas-295/real` tiene que dar exactamente **+8,41 [+3,26 +14,19] p 0,0002**. Así se comprueba que todo está bien instalado.
+
+**Reglas para que una mejora valga** (así se hizo todo el registro):
+1. **Escribir antes** qué se va a cambiar y qué resultado contaría como mejora.
+2. **Correr primero `ensayo1`.** Si la red no encuentra la señal plantada (la original da +13,58), el cambio rompió algo.
+3. **Medir siempre 2017-2026 fuera de muestra** y mirar aparte 2021-2026.
+4. **Contar cuántas variantes se probaron.** Con muchas pruebas, una mejora chica puede ser suerte.
+
+**Límite conocido:** a estos datos les faltan Alphabet, Meta y Berkshire (ver «honestidad»). La versión corregida (#297) está en preparación; cuando esté, va a aparecer `datos297.npz` acá.
+
 ## Cómo trabajar
 
 1. Ante una pregunta numérica, abrí el archivo, hacé la cuenta y mostrala en una línea.
