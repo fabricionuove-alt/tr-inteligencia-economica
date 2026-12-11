@@ -121,3 +121,8 @@
 {"fecha": "2026-12-10", "ticker": "HNNA", "nombre": "HENNESSY ADVISORS INC", "acc": "0001437749-26-039250", "puntaje": -0.0366, "corte": 0.12283488939097244, "grupo": "628", "arriba": false}
 {"fecha": "2026-12-10", "ticker": "JACK", "nombre": "JACK IN THE BOX INC", "acc": "0000807882-26-000110", "puntaje": 0.3072, "corte": 0.3362007418686994, "grupo": "581", "arriba": false}
 {"fecha": "2026-12-10", "ticker": "ASYS", "nombre": "AMTECH SYSTEMS INC", "acc": "0000720500-26-000015", "puntaje": 0.1465, "corte": 0.24231606569641626, "grupo": "355", "arriba": false}
+{"fecha": "2026-12-11", "ticker": "IBAC", "nombre": "IB Acquisition Corp.", "acc": "0001493152-26-056241", "puntaje": -0.1832, "corte": 0.17322218620339153, "grupo": "873", "arriba": false}
+{"fecha": "2026-12-11", "ticker": "COO", "nombre": "COOPER COMPANIES, INC.", "acc": "0001628280-26-078440", "puntaje": 0.121, "corte": 0.20641316931510323, "grupo": "38", "arriba": false}
+{"fecha": "2026-12-11", "ticker": "MITK", "nombre": "MITEK SYSTEMS INC", "acc": "0000807863-26-000047", "puntaje": 0.2356, "corte": 0.193482611498087, "grupo": "357", "arriba": true}
+{"fecha": "2026-12-11", "ticker": "NGVC", "nombre": "Natural Grocers by Vitamin Cottage, Inc.", "acc": "0001437749-26-039368", "puntaje": 0.0767, "corte": 0.22382970125907528, "grupo": "54", "arriba": false}
+{"fecha": "2026-12-11", "ticker": "ONEW", "nombre": "OneWater Marine Inc.", "acc": "0001772921-26-000080", "puntaje": -0.0291, "corte": 0.24329437741736165, "grupo": "55", "arriba": false}
