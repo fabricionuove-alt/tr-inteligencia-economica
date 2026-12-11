@@ -2938,3 +2938,8 @@ Nada cambia en Tr/Rt sin decisión de Fabri. No se borra ni se sobreescribe nada
 - **302c (apuestas ×2, λ 5):** ensayo +5,35; real +1,71 [−2,21 +6,18] p 0,21. No pasa.
 - **302d (λ 5, 20 semillas):** +1,49 [−1,93 +5,32] p 0,21. No pasa.
 - **Cierre de #302:** ninguna variante le gana al Nasdaq-100 de forma confirmada. La mejor (λ 2) da +2,9 a +4,0, y con 10 semillas +3,41, p 0,06. Todas pierden entre 7 y 15 puntos en 2024, el año de Nvidia.
+
+#302e PRERREGISTRO (11-12): verificación final de 302b (λ 2 contra el Nasdaq-100) con 20 semillas nuevas (48401-48420), sólo real.
+- **Regla única y final:** si da ≥ +2 con p < 0,05, 302b pasa a ser candidata a reemplazar a Tr/Rt (decide Fabri). Si no, la idea contra el Nasdaq queda cerrada como «positiva, no confirmada».
+- No se prueban más variantes de λ ni de tope sobre estos años.
+- **Resultado 302e (20 semillas nuevas, λ 2):** **+3,56 [−0,67 +8,42] p 0,058**; 2021-2026 +2,19; 2024 −9,7. **No pasa** (p > 0,05). La idea contra el Nasdaq-100 queda cerrada como «positiva y estable entre corridas (+2,9 a +4,0), no confirmada». No se cambian Tr/Rt.
