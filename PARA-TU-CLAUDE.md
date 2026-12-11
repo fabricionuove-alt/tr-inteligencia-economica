@@ -16,7 +16,7 @@ La red #295 es una red neuronal que reparte el peso de una cartera de acciones d
 |---|---|
 | ¿Qué tiene la cartera hoy? ¿Cuánto pesa una empresa? | `rt/cartera295.json` (tickers y pesos, datos de junio de 2026, 422 empresas) |
 | ¿Cómo le va en vivo? | `rt/valor.csv` (fecha, valor de la cartera, lo que valdría sólo en SPY, número de empresas). Rt invierte USD 10.000 de prueba. La #295 entró el 2026-12-09; antes eran otras versiones. Ver `rt/operaciones.jsonl` y `notas/15-rt.md` |
-| Rendimiento, volatilidad, Sharpe, caídas, beta, correlación | `datos-red295/serie_mensual_295.csv`: retornos mensuales del SPY y de la red neta de costos, más la letra del Tesoro. **La prueba válida es desde 2017-01.** Los meses 2014-2016 se muestran sólo como referencia. Calculá vos con pandas |
+| Rendimiento, volatilidad, Sharpe, caídas, beta, correlación | `datos-red295/serie_mensual_295.csv`: retornos mensuales del índice SPY reconstruido (ver «honestidad») y de la red neta de costos, más la letra del Tesoro. **La prueba válida es desde 2017-01.** Los meses 2014-2016 se muestran sólo como referencia. Calculá vos con pandas |
 | Por qué funciona, explicado para alguien de finanzas | `notas/16-por-que-funciona-finanzas.md` (también en PDF) |
 | Factores, sectores (Brinson), Sharpe deflactado, qué usa la red por dentro | `datos-red295/analisis-red286/`. **Ojo: son de la red anterior, #286**, que es casi la misma función (correlación 0,89 entre inclinaciones). Para la #295 todavía no se recalcularon; decilo |
 | Todo lo que se probó, incluido lo que falló, con el criterio escrito antes | `notas/11-registro-de-senales.md`. Buscá «#286», «#292» a «#296». Son unas 296 pruebas; la mayoría no pasó |
@@ -38,6 +38,9 @@ La red #295 es una red neuronal que reparte el peso de una cartera de acciones d
 - **Cuándo:** casi toda la ventaja está en 2019-2020. Después es chica y estadísticamente no concluyente.
 - **Pruebas múltiples:** con ~296 pruebas hechas no pasa la vara (Sharpe deflactado, Bonferroni). Que una de 296 dé bien puede ser suerte. Lo que falta es tiempo en vivo.
 - **Lo que no es:** no rebalancea todos los días. La cartera se rearma con la red una vez por año, y en la prueba se mide mes a mes contra un SPY que también se rearma mes a mes.
+- **El «SPY» de la prueba no es el SPY real.** Es un índice reconstruido: las empresas que presentan 10-K en la SEC, cada una pesada por su valor de mercado. **Faltan Alphabet (GOOGL/GOOG) y Meta en todo el período, y Berkshire desde 2020-03**, porque no quedaron enlazadas en la base. Tampoco están en la cartera. Contra el SPY real la ventaja podría ser mayor o menor; no se midió. Fue detectado el 11-12-2026 y está pendiente.
+- **Precios mensuales suavizados.** Cada precio mensual es la mediana de los precios diarios que aparecen en los archivos de «fails-to-deliver» de la SEC, no el cierre del mes. En `serie_mensual_295.csv`, la fila `mes_decision` = M tiene el retorno de la mediana de M+1 a la mediana de M+2, y la columna `mes_retorno` indica ese mes. Por eso la caída de 2020 aparece casi entera en 2020-03 (−21 %).
+  - El suavizado **baja la volatilidad medida y sube el Sharpe de los dos lados por igual**. Los Sharpe absolutos (0,70 y 1,06) están algo inflados; la comparación entre los dos es pareja.
 - **Asesoramiento:** no es una recomendación de inversión. Si te piden «¿compro?», explicá la evidencia y sus límites; la decisión es de quien pregunta.
 
 ## Cómo trabajar

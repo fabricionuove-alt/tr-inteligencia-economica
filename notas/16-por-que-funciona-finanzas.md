@@ -42,6 +42,10 @@ Hay tres razones de por qué mejoró, medidas como red neuronal en #296:
 - **Riesgo relativo, 2017-2026:** beta 1,14, error de seguimiento 6,6 %, IR 1,23.
 - **2021-2026:** el SPY rinde 10,8 % con volatilidad 12,0 % y Sharpe 0,61. La #295 rinde 14,5 % con volatilidad 14,5 % y Sharpe 0,76, con IR 0,60.
 
+**Dos límites que encontró una revisión externa el 11-12-2026**, comprobados en los datos:
+- **Faltan empresas.** El «SPY» de toda la prueba es un índice reconstruido en el que faltan Alphabet y Meta (no quedaron enlazadas en la base), y Berkshire desde 2020-03. La red tampoco puede invertir en ellas. Contra el SPY real la cifra puede cambiar en cualquier dirección; no se midió.
+- **Precios mensuales suavizados.** Son la mediana de los precios diarios de los archivos de «fails-to-deliver» de la SEC, no cierres. El retorno de la fila M va de la mediana de M+1 a la de M+2. Eso baja la volatilidad y sube el Sharpe de los dos lados por igual, así que los Sharpe absolutos están algo inflados y la comparación entre los dos es pareja.
+
 Las regresiones de factores, el Brinson y el Sharpe deflactado de las secciones 1 a 3 son de #286 y **no se recorrieron para #295**.
 
 ## Resumen en cinco líneas (de #286)
