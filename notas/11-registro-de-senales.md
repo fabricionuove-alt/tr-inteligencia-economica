@@ -2863,3 +2863,13 @@ TR v7 pasa a #295 (9-12): datos/tr295_cartera_2026.csv sha256 3725d31b91ad558e62
 - **Tr/Rt no cambian sin decisión de Fabri.**
 
 TR v7b (11-12): cartera #295 + las 31 empresas recuperadas por #297 a su peso del índice (Alphabet 6,6 %, Meta 2,3 %, XOM 0,9 %…), resto escalado ×(1−12,4 %). datos/tr295b_cartera_2026.csv sha256 66bc8de47113892051b464d130d8bfc07db6e80db724986608e09ce3da543515, 453 empresas. Es exactamente la cartera medida en eval297a (+7,78). Fabri: «dejala como está si no es algo técnicamente malo»; faltar Google y Meta lo era.
+
+#298 PRERREGISTRO (11-12, antes de correr). Ronda de 4 variantes en Kaggle sobre `datos297.npz` (universo con Alphabet y Meta). Referencia: #297 reentrenada +5,09 (5 semillas).
+Cada variante corre primero el ensayo plantado (salvo 298a, que es la misma red). Se reporta 2017-2026 y 2021-2026 con bootstrap de bloques de 6. Son 4 pruebas más: una diferencia menor a ~1 punto se trata como ruido de semillas.
+- **298a — 20 semillas.** ¿El +5,09 es ruido de 5 semillas? Si con 20 semillas da ≥ +6,5, la caída contra la #295 congelada (+7,78) era en buena parte ruido.
+- **298b — apuestas a la mitad (tope de g en ±1,5 en vez de ±3).** Si da ≥ +5,09 con menor tracking error, se prefiere por robusta.
+- **298c — más castigo al riesgo (λ = 10 en vez de 5).** Misma regla que 298b.
+- **298d — las empresas recuperadas quedan fijas a su peso del índice durante el entrenamiento (g = 0 para ellas).**
+  - Hipótesis: igual que las empresas falsas de #294, Alphabet y Meta pesan tanto que se llevan el gradiente y meten ruido.
+  - Si 298d da ≥ +6,5, se confirma. Además coincidiría con lo que hoy usa Rt (cartera #295 + recuperadas a su peso).
+Nada cambia en Tr/Rt sin decisión de Fabri. No se borra ni se sobreescribe nada de #295/#297: todo va a `C:/ie-cache/kaggle287/sal298*`.
