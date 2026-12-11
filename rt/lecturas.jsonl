@@ -126,3 +126,8 @@
 {"fecha": "2026-12-11", "ticker": "MITK", "nombre": "MITEK SYSTEMS INC", "acc": "0000807863-26-000047", "puntaje": 0.2356, "corte": 0.193482611498087, "grupo": "357", "arriba": true}
 {"fecha": "2026-12-11", "ticker": "NGVC", "nombre": "Natural Grocers by Vitamin Cottage, Inc.", "acc": "0001437749-26-039368", "puntaje": 0.0767, "corte": 0.22382970125907528, "grupo": "54", "arriba": false}
 {"fecha": "2026-12-11", "ticker": "ONEW", "nombre": "OneWater Marine Inc.", "acc": "0001772921-26-000080", "puntaje": -0.0291, "corte": 0.24329437741736165, "grupo": "55", "arriba": false}
+{"fecha": "2026-12-11", "ticker": "AMAT", "nombre": "APPLIED MATERIALS INC /DE", "acc": "0001628280-26-078645", "puntaje": 0.199, "corte": 0.232118251589626, "grupo": "367", "arriba": false}
+{"fecha": "2026-12-11", "ticker": "NX", "nombre": "Quanex Building Products CORP", "acc": "0001423221-26-000118", "puntaje": 0.1119, "corte": 0.1808742970453197, "grupo": "33", "arriba": false}
+{"fecha": "2026-12-11", "ticker": "LEE", "nombre": "LEE ENTERPRISES, Inc", "acc": "0000058361-26-000086", "puntaje": -0.2417, "corte": 0.21805931868751469, "grupo": "27", "arriba": false}
+{"fecha": "2026-12-11", "ticker": "JOUT", "nombre": "JOHNSON OUTDOORS INC", "acc": "0000788329-26-000021", "puntaje": 0.242, "corte": 0.2070037067378045, "grupo": "394", "arriba": true}
+{"fecha": "2026-12-11", "ticker": "CIEN", "nombre": "CIENA CORP", "acc": "0001628280-26-078523", "puntaje": 0.1299, "corte": 0.24475847677726656, "grupo": "366", "arriba": false}

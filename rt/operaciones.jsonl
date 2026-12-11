@@ -18,3 +18,4 @@
 {"fecha": "2026-11-27", "lado": "compra", "ticker": "SNEX", "nombre": "StoneX Group Inc.", "precio": 38.05, "monto": 26.49, "motivo": "Palabras +0.138 contra el corte +0.110 de su industria (SIC 62)"}
 {"fecha": "2026-12-09", "lado": "cambio", "ticker": "red286", "monto": 9148.16, "empresas": 402, "motivo": "plata quieta pasa a la cartera de la red #286 (sha 34ed7ec2)"}
 {"fecha": "2026-12-09", "lado": "cambio", "ticker": "red295", "monto": 9140.89, "empresas": 420, "motivo": "plata quieta pasa a la cartera de la red red295 (sha 3725d31b)"}
+{"fecha": "2026-12-11", "lado": "compra", "ticker": "MITK", "nombre": "MITEK SYSTEMS INC", "precio": 16.75, "monto": 25.56, "motivo": "Palabras +0.236 contra el corte +0.193 de su industria (SIC 357)"}
