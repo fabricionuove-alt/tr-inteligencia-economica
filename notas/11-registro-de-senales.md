@@ -2873,3 +2873,11 @@ Cada variante corre primero el ensayo plantado (salvo 298a, que es la misma red)
   - Hipótesis: igual que las empresas falsas de #294, Alphabet y Meta pesan tanto que se llevan el gradiente y meten ruido.
   - Si 298d da ≥ +6,5, se confirma. Además coincidiría con lo que hoy usa Rt (cartera #295 + recuperadas a su peso).
 Nada cambia en Tr/Rt sin decisión de Fabri. No se borra ni se sobreescribe nada de #295/#297: todo va a `C:/ie-cache/kaggle287/sal298*`.
+
+**Resultado #298 (11-12-2026).** Las 4 variantes corrieron en Kaggle (`sal298a..d`). Todos los ensayos plantados pasan: b +7,16, c +7,94, d +13,24.
+- **298a, 20 semillas:** +4,72 [+0,22 +9,01] p 0,019; 2021-2026 +2,22. El +5,09 de #297 no fue mala suerte de semillas: con Alphabet y Meta, la cifra honesta del método es ≈ +4,7 a +5,1.
+- **298b, tope ±1,5:** +2,39 [+0,42 +4,64] p 0,007; 2021-2026 +1,04. Más segura, pero gana la mitad. No pasa su regla.
+- **298c, λ = 10:** +3,13 [−0,04 +6,30] p 0,026; 2021-2026 +1,20. No pasa.
+- **298d, recuperadas fijas:** +4,85 [+0,55 +9,71] p 0,012; 2021-2026 +1,69. No llega a +6,5: la hipótesis del gradiente acaparado no se confirma.
+- **Lectura:** ninguna supera a #297. El +7,78 de la #295 congelada con las recuperadas a su peso (lo que usa Rt) queda por encima de todo lo reentrenado sobre el universo completo (4,7-5,1), así que conviene leerlo como optimista. La expectativa honesta es ≈ +5 por año, con 2021-2026 en +1,7 a +3.
+- Rt/Tr no cambian: siguen con la cartera #295 + recuperadas.
