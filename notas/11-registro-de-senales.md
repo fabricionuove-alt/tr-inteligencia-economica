@@ -2881,3 +2881,31 @@ Nada cambia en Tr/Rt sin decisión de Fabri. No se borra ni se sobreescribe nada
 - **298d, recuperadas fijas:** +4,85 [+0,55 +9,71] p 0,012; 2021-2026 +1,69. No llega a +6,5: la hipótesis del gradiente acaparado no se confirma.
 - **Lectura:** ninguna supera a #297. El +7,78 de la #295 congelada con las recuperadas a su peso (lo que usa Rt) queda por encima de todo lo reentrenado sobre el universo completo (4,7-5,1), así que conviene leerlo como optimista. La expectativa honesta es ≈ +5 por año, con 2021-2026 en +1,7 a +3.
 - Rt/Tr no cambian: siguen con la cartera #295 + recuperadas.
+
+#299 PRERREGISTRO (11-12, antes de correr). **¿La red elige empresas o sólo apuesta a tecnología?**
+- **Variante:** la misma red de #297, pero neutral por sector. Cada mes, los pesos se reescalan para que cada sector (Fama-French 12, por el SIC de la ficha SEC; las empresas sin dato van a «Other») pese exactamente lo mismo que en el índice. La red sólo puede apostar dentro de cada sector. Datos `datos297.npz`, λ 5, 5 semillas, ensayo plantado primero.
+- **Lectura fijada antes:**
+  - si da ≥ +2,5 por año en 2017-2026 con p < 0,05, hay selección de empresas dentro del sector;
+  - si da menos, la ventaja de #297 (+5,09) es sobre todo una apuesta a sectores (tecnología).
+- Ninguna de las dos lecturas cambia Tr/Rt sin decisión de Fabri.
+
+#300 PRERREGISTRO (11-12, antes de correr). **¿De qué datos sale la ventaja, con el universo completo?**
+- Misma red #297 (`datos297.npz`, λ 5, 5 semillas, ensayo plantado primero), entrenada tres veces, cada vez sacando un grupo de datos (variable SIN de nn293):
+  - **300G:** sólo precios (sin balances, directivos ni fallas de entrega);
+  - **300E:** sin precios;
+  - **300F:** sin directivos ni fallas de entrega.
+- Referencia: #297 +5,09. Se lee como explicación, no como mejora: un grupo «importa» si sacarlo baja la cifra más de 1,5 puntos. Si alguna variante supera a #297 por más de 1 punto, se reporta pero no se adopta sin repetirla.
+
+**Resultado #299 (11-12-2026).**
+- **Ensayo plantado (neutral por sector):** +3,92 [+0,87 +6,88] p 0,006. Pasa, más débil.
+- **Real:** **+0,46 [−0,27 +1,34] p 0,13**; 2021-2026 −0,08. Casi todos los años da ≈ −0,1, o sea que la red se queda en el SPY y paga costos; sólo 2019 da +3,9.
+- **Como dato aparte** (no preregistrado como prueba): la #297 ya entrenada, forzada después a sectores neutrales, da +2,10 [+0,42 +3,98].
+- **Lectura según la regla:** da menos de +2,5, así que la ventaja de #297 es sobre todo una apuesta a sectores (tecnología). Entrenada para elegir sólo dentro de cada sector, la red no encuentra ventaja. Lo que queda de selección (≈ +2 en la #297 forzada) viene de las mismas apuestas que la red aprendió con sectores libres. No se cambia nada en Tr/Rt.
+
+**Comparación #301 (11-12, a pedido de Fabri: «¿es el Nasdaq y es lo mismo?»).** No es prueba de señal, es la vara contra la que hay que medir la red (`entrenar/nasdaq301.py`).
+- Armé un Nasdaq-100 aproximado con los mismos datos: las 100 más grandes con cotización en Nasdaq según la ficha SEC, sin financieras, ponderadas por valor. Medido igual que la red:
+  - **Nasdaq-100 aprox.:** +6,03 por año [+1,27 +11,02]; con costos +5,99; 2021-2026 +2,58.
+  - **SPY con tecnología ×1,5:** +1,69.
+- **#297 contra el Nasdaq:** −0,89 [−5,65 +3,86]. No le gana: comprar el Nasdaq-100 dio lo mismo o algo más en 2017-2026.
+- La red no es el Nasdaq: correlación de los activos 0,32 y beta 0,37. Lo que agrega por encima de esa mezcla es +2,89 [−0,77 +6,85], p 0,066, no significativo.
+- **Lectura honesta:** en este período la ventaja de la red sobre el SPY no supera a la de comprar el Nasdaq-100. Ojo: elegir el Nasdaq como vara después de saber que le fue bien también es mirar para atrás.
