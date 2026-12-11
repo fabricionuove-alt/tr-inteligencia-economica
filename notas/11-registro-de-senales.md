@@ -2861,3 +2861,5 @@ TR v7 pasa a #295 (9-12): datos/tr295_cartera_2026.csv sha256 3725d31b91ad558e62
   - Reentrenar con las nuevas empresas dio menos que la #295 congelada (+5,09 contra +7,78). Sobre todo en 2020: 5,4 contra 22,2.
   - Con 5 semillas, una parte de esa diferencia puede ser ruido (en #294 las semillas movían ~1 punto).
 - **Tr/Rt no cambian sin decisión de Fabri.**
+
+TR v7b (11-12): cartera #295 + las 31 empresas recuperadas por #297 a su peso del índice (Alphabet 6,6 %, Meta 2,3 %, XOM 0,9 %…), resto escalado ×(1−12,4 %). datos/tr295b_cartera_2026.csv sha256 66bc8de47113892051b464d130d8bfc07db6e80db724986608e09ce3da543515, 453 empresas. Es exactamente la cartera medida en eval297a (+7,78). Fabri: «dejala como está si no es algo técnicamente malo»; faltar Google y Meta lo era.
