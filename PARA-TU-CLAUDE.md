@@ -38,7 +38,10 @@ La red #295 es una red neuronal que reparte el peso de una cartera de acciones d
 - **Cuándo:** casi toda la ventaja está en 2019-2020. Después es chica y estadísticamente no concluyente.
 - **Pruebas múltiples:** con ~296 pruebas hechas no pasa la vara (Sharpe deflactado, Bonferroni). Que una de 296 dé bien puede ser suerte. Lo que falta es tiempo en vivo.
 - **Lo que no es:** no rebalancea todos los días. La cartera se rearma con la red una vez por año, y en la prueba se mide mes a mes contra un SPY que también se rearma mes a mes.
-- **El «SPY» de la prueba no es el SPY real.** Es un índice reconstruido: las empresas que presentan 10-K en la SEC, cada una pesada por su valor de mercado. **Faltan Alphabet (GOOGL/GOOG) y Meta en todo el período, y Berkshire desde 2020-03**, porque no quedaron enlazadas en la base. Tampoco están en la cartera. Contra el SPY real la ventaja podría ser mayor o menor; no se midió. Fue detectado el 11-12-2026 y está pendiente.
+- **El «SPY» de la prueba no es el SPY real.** Es un índice reconstruido con las empresas que presentan 10-K en la SEC, pesadas por valor de mercado. Hasta el 11-12-2026 le faltaban Alphabet, Meta y otras 858 empresas con varias clases de acciones. Se corrigió en la prueba **#297** (`datos-red295/datos297.npz`, `salidas-297/`):
+  - la #295 sin reentrenar, contra el índice completo: **+7,78 por año** (p 0,0002);
+  - la red reentrenada con esas empresas: **+5,09 por año** [+0,81 +9,48] (p 0,01), y +2,95 en 2021-2026.
+  - La ventaja sigue, pero es más chica de lo que decía la #295. Berkshire sigue faltando desde 2020-03.
 - **Precios mensuales suavizados.** Cada precio mensual es la mediana de los precios diarios que aparecen en los archivos de «fails-to-deliver» de la SEC, no el cierre del mes. En `serie_mensual_295.csv`, la fila `mes_decision` = M tiene el retorno de la mediana de M+1 a la mediana de M+2, y la columna `mes_retorno` indica ese mes. Por eso la caída de 2020 aparece casi entera en 2020-03 (−21 %).
   - El suavizado **baja la volatilidad medida y sube el Sharpe de los dos lados por igual**. Los Sharpe absolutos (0,70 y 1,06) están algo inflados; la comparación entre los dos es pareja.
 - **Asesoramiento:** no es una recomendación de inversión. Si te piden «¿compro?», explicá la evidencia y sus límites; la decisión es de quien pregunta.
@@ -96,7 +99,7 @@ Con `datos-red295/salidas-295/real` tiene que dar exactamente **+8,41 [+3,26 +14
 3. **Medir siempre 2017-2026 fuera de muestra** y mirar aparte 2021-2026.
 4. **Contar cuántas variantes se probaron.** Con muchas pruebas, una mejora chica puede ser suerte.
 
-**Límite conocido:** a estos datos les faltan Alphabet, Meta y Berkshire (ver «honestidad»). La versión corregida (#297) está en preparación; cuando esté, va a aparecer `datos297.npz` acá.
+**Datos corregidos:** `datos-red295/datos297.npz` ya incluye Alphabet, Meta y otras 858 empresas. Para trabajar sobre el universo correcto, usá ese archivo en lugar de `datos295.npz`. Su referencia es `salidas-297/real`, que da **+5,09**, y el ensayo plantado da +11,30.
 
 ## Cómo trabajar
 

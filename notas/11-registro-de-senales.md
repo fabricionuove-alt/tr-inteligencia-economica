@@ -2833,3 +2833,31 @@ TR v7 pasa a #295 (9-12): datos/tr295_cartera_2026.csv sha256 3725d31b91ad558e62
 - **Faltan empresas.** El índice «SPY» reconstruido de #286 a #296 no tiene Alphabet (CIK 1652044) ni Meta (CIK 1326801), que no están en id_cik286. Berkshire aparece sólo hasta 2020-02. La red tampoco puede pesarlas.
 - **Precios suavizados.** Los precios mensuales (precios273) son la mediana de los precios diarios de los archivos «fails-to-deliver» de la SEC. El retorno de la fila M va de la mediana de M+1 a la de M+2; por eso 2020-03 da −21 %. Suaviza la volatilidad de los dos lados por igual.
 - **Pendiente:** sumar Alphabet, Meta y Berkshire y medir contra el SPY real con cierres de mes.
+
+#297 PRERREGISTRO (11-12, antes de correr): **sumar las empresas que la base perdía por no tener «acciones en circulación».**
+- **Causa:** `construir.py` lee sólo `dei:EntityCommonStockSharesOutstanding`. Las empresas con varias clases de acciones (Alphabet, Meta y otras) lo informan por clase, y en companyfacts de la SEC eso no aparece. Quedan sin valor de mercado y fuera del universo. En 2025 son 379 de 4.101 empresas, y 87 de las 1.000 con más activos.
+- **Arreglo:** cuando falta la serie `dei`, usar `us-gaap:CommonStockSharesOutstanding` (balance; total de todas las clases), con su fecha de presentación real. No se toca ninguna empresa que ya tenía `dei`.
+- **Berkshire:** sus precios mezclan la acción A (~USD 700.000) y la B (~USD 470) bajo el mismo CIK. Se mide aparte y, si no se puede separar, queda fuera; se dice.
+- **Después:** misma cadena (mes270 → panel → prep286 → regla de limpieza de #295 → datos), misma red y semillas que #295 (λ5, 5 semillas, reentrenamiento anual).
+- **Evaluación:** 2017-2026 fuera de muestra con costos, bootstrap por bloques, contra el índice reconstruido **con** las empresas recuperadas.
+- **Criterio:** se informa sin vara de aprobación, porque no es una señal nueva sino un arreglo de datos. Se reportan:
+  - la cifra de #297;
+  - la cifra de #295 medida en el universo nuevo (las empresas recuperadas, con la inclinación g = 0, o sea su peso de SPY);
+  - el peso que suman las recuperadas.
+- **Si #297 queda por debajo de +4 por año (p > 0,05) en el universo completo,** se dice que la ventaja de #295 dependía en parte de no tener a Alphabet y Meta en el índice, y Tr/Rt no cambian sin decisión de Fabri.
+- **Ensayo plantado primero, como siempre.**
+- **Enmienda #297 (11-12, antes de reconstruir los datos):** la primera corrida recuperó 306 empresas, entre ellas Alphabet, pero no Meta, que no informa `CommonStockSharesOutstanding`. Se agrega un segundo respaldo: `us-gaap:WeightedAverageNumberOfSharesOutstandingBasic` (promedio básico del período), sólo de períodos de hasta 100 días (trimestres), con su fecha de presentación. El orden queda: `dei` → `CommonStockSharesOutstanding` → promedio básico trimestral.
+
+**Resultado #297 (11-12-2026).**
+- **Control de la cadena:** rehecha sin las empresas nuevas (`cadena297.py`), da `datos295.npz` idéntico campo por campo.
+- **Empresas recuperadas:** 860 empresas con acciones de respaldo; en el universo entran 3.221 filas nuevas.
+  - Alphabet desde 2016 (6,6 % del índice en 2026); Meta desde 2012 (2,3 %).
+  - Las recuperadas pesan 5,9 % del índice en 2017 y 11,6 % en 2026.
+  - Berkshire sigue sólo hasta 2020-02 (precios A/B mezclados); pendiente.
+- **#295 sin reentrenar, en el universo completo** (las nuevas a su peso del índice): +7,78 [+2,99 +13,14] p 0,0002; 2021-2026 +3,76 (`eval297a.py`).
+- **Ensayo plantado de #297:** +11,30 [+4,34 +17,47] p 0,0006. Pasa.
+- **#297 reentrenada (5 semillas):** **+5,09 [+0,81 +9,48] p 0,0102**; 2021-2026 +2,95. Por año: 2017 2,3 / 2018 5,2 / 2019 19,3 / 2020 5,4 / 2021 8,1 / 2022 −2,1 / 2023 −0,1 / 2024 7,6 / 2025 0,6 / 2026 4,4.
+- **Lectura:** con Alphabet y Meta en el índice, la ventaja sigue siendo positiva y significativa, pero más chica. Queda por encima de la vara fijada (+4, p < 0,05).
+  - Reentrenar con las nuevas empresas dio menos que la #295 congelada (+5,09 contra +7,78). Sobre todo en 2020: 5,4 contra 22,2.
+  - Con 5 semillas, una parte de esa diferencia puede ser ruido (en #294 las semillas movían ~1 punto).
+- **Tr/Rt no cambian sin decisión de Fabri.**
