@@ -1,0 +1,79 @@
+peso del «SPY» reconstruido en empresas NUNCA del S&P 500 y fuera del S&P 500 ese mes, por año (promedio de los meses):
+      nunca_SP500 %  fuera_ese_mes %  cartera en nunca %
+a                                                       
+2009          28.25            30.02                0.00
+2010          22.31            25.50                0.00
+2011          24.16            28.61                0.00
+2012          25.49            30.11                0.00
+2013          21.99            26.48                0.00
+2014          21.58            26.22                0.00
+2015          19.53            24.31                0.00
+2016          17.10            21.24                0.00
+2017          15.06            19.10               16.29
+2018          12.55            17.34                4.37
+2019           9.32            14.04                7.42
+2020           9.75            13.79               24.01
+2021           8.31            11.35               14.60
+2022           7.95            10.20               11.07
+2023           7.51             9.06                7.51
+2024           8.55             9.35                8.58
+2025          11.14            11.41                9.73
+2026           9.95            10.49                9.42
+
+las 20 «nunca del S&P 500» con más peso (valor de mercado en miles de millones de US$):
+                      meses  peso_max  cap_max_mm  cartera_max
+tk                                                            
+LINDE INC               111    0.2489     47.6168       0.0022
+EXPRESS SCRIPTS INC      29    0.2091     31.3966          NaN
+SAFEWAY INC              48    0.0930     10.2707          NaN
+Ameri Metro, Inc. (f      6    0.0921   2406.2174       0.0305
+CPK                      21    0.0652   3243.4577       0.0499
+EXXON MOBIL CORP        200    0.0487    656.6399       0.0140
+ENSG                     10    0.0448    642.1829          NaN
+Forest Laboratories,     57    0.0248     25.7901          NaN
+NYSE Euronext            49    0.0218     10.4748          NaN
+Notis Global, Inc.        1    0.0210    395.8857          NaN
+SUNERGY INC               1    0.0201    353.9807          NaN
+MYCB                      1    0.0188    670.4830       0.0095
+GOOGLE INC.              75    0.0171    292.6225       0.0010
+WTBA                     12    0.0140    198.2303          NaN
+ONC                     119    0.0130    510.4444       0.1810
+CNX Gas Corp              8    0.0129      5.7481          NaN
+CTA-PB                   94    0.0120     71.1687       0.0039
+DOW CHEMICAL CO /DE/     94    0.0120     78.5941       0.0023
+AGNT                      1    0.0120    201.2241          NaN
+SCCO                    201    0.0115    160.5195       0.0018
+
+REGLA FINAL: peso de las sospechosas en el «SPY» y en la cartera elegida (% promedio por mes):
+      SPY %  cartera %
+a                     
+2014   3.67       0.00
+2015   3.68       0.00
+2016   3.28       0.00
+2017   3.16       3.35
+2018   3.49       2.71
+2019   3.41       4.58
+2020   5.96      18.84
+2021   4.89      12.20
+2022   4.52       8.56
+2023   4.43       4.43
+2024   6.60       7.17
+2025   9.87       8.61
+2026   8.52       8.62
+                      meses  peso_max  cap_max_mm  cartera_max
+tk                                                            
+Ameri Metro, Inc. (f      6    0.0921   2406.2174       0.0305
+CPK                      21    0.0652   3243.4577       0.0499
+ENSG                     10    0.0448    642.1829          NaN
+Notis Global, Inc.        1    0.0210    395.8857          NaN
+SUNERGY INC               1    0.0201    353.9807          NaN
+MYCB                      1    0.0188    670.4830       0.0095
+WTBA                     12    0.0140    198.2303          NaN
+ONC                     119    0.0130    510.4444       0.1810
+CTA-PB                   94    0.0120     71.1687       0.0039
+AGNT                      1    0.0120    201.2241          NaN
+SCCO                    201    0.0115    160.5195       0.0018
+BURLINGTON NORTHERN       3    0.0112     33.7405          NaN
+MERCK SHARP & DOHME       1    0.0099     70.5098          NaN
+NATIONAL BANK OF IND      1    0.0083    112.2507          NaN
+FMBH                      1    0.0076    130.9740          NaN

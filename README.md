@@ -11,6 +11,8 @@ datos públicos ──► rasgos de cada empresa ──► modelos ──► car
   Gemma Scope)        leído por Gemma)           ridge)
 ```
 
+**¿Querés preguntarle a tu Claude por la red #295 (la que le gana al SPY)?** Leé [PARA-TU-CLAUDE.md](PARA-TU-CLAUDE.md).
+
 ## Qué decide Tr hoy (noviembre de 2026)
 
 1. **Gemma lee «el negocio», «los riesgos» y «la explicación de la dirección» de cada 10-K a ciegas** (secciones 1, 1A y 7; #87) (sin nombres, marcas, lugares, años ni números). Gemma 2 2B + el autoencoder disperso de Gemma Scope (capa 12, 16.384 conceptos) + una regresión ridge aprendida sólo con 2013-2016. Señales #65, #68, #69 en `notas/11-registro-de-senales.md`.
