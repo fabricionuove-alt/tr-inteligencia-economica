@@ -43,7 +43,20 @@ La red #295 es una red neuronal que reparte el peso de una cartera de acciones d
   - El suavizado **baja la volatilidad medida y sube el Sharpe de los dos lados por igual**. Los Sharpe absolutos (0,70 y 1,06) están algo inflados; la comparación entre los dos es pareja.
 - **Asesoramiento:** no es una recomendación de inversión. Si te piden «¿compro?», explicá la evidencia y sus límites; la decisión es de quien pregunta.
 
-## Reentrenar y mejorar la red (corre en una computadora común, sin placa)
+## Reentrenar y mejorar la red en Kaggle (gratis, con la cuenta de quien pregunta)
+
+**La forma recomendada es Kaggle.** Abrí `codigo/kaggle/entrenar_295.ipynb` en kaggle.com (New Notebook → File → Import Notebook), activá Internet y corré todo:
+- clona este repositorio;
+- comprueba que la evaluación dé +8,41;
+- entrena los 13 años con 5 semillas en los 4 núcleos (unos 8 minutos en CPU, sin GPU; probado el 11-12-2026: dio +8,48, igual que la original);
+- evalúa el resultado.
+
+Si quien pregunta tiene la clave de Kaggle configurada en su computadora (`~/.kaggle/kaggle.json`), podés subirla y correrla vos con `kaggle kernels push`. Nunca le pidas que te pegue la clave en el chat.
+
+Para probar un cambio, modificá `nn293.py` dentro de la libreta y corré primero con `MODO = 'ensayo1'`.
+
+### Lo mismo en una computadora (opcional)
+
 
 Hace falta Python con `numpy`, `pandas` y `torch` (alcanza la versión para CPU). Archivos:
 
