@@ -2828,3 +2828,8 @@ H-c (no es suerte de semillas): con 20 semillas en los datos corregidos (#296-20
 #296 H-c vara: #294 (20 semillas, datos viejos) medida en el universo corregido = +6,37 (2021-2026 +2,42). #296-20 tiene que dar ≥ +7,07.
 TR v7 pasa a #295 (9-12): datos/tr295_cartera_2026.csv sha256 3725d31b91ad558e62acc4e2a143991d37910eccbffa470de050ddf26a230893, 422 empresas (jun-2026), se aparta 24 % del SPY (MSFT 6 %, NVDA 5,7 %, AAPL 5,4 %, CRM 3,1 %…); menos concentrada que #286 (MSFT 14 %).
 #296 H-c RESULTADO (9-12): 20 semillas con datos corregidos → 2017-2026 +7,13 [+2,86 +11,78] p 0,0002 | 2021-2026 +4,39 | por año 2017 +1,9, 2018 +3,6, 2019 +22,0, 2020 +16,1, 2021 +9,4, 2022 +3,5, 2023 +1,5, 2024 +4,0, 2025 +0,8, 2026 +9,6. Contra #294 (20 semillas, datos viejos, misma vara): +6,37 / +2,42. Mejora +0,76/año en 2017-2026 (vara +0,70: CONFIRMADA, justo) y +1,97/año en 2021-2026. No es suerte de semillas: la mejora viene de los datos, sobre todo en los años recientes.
+
+**Hallazgo de datos (11-12-2026, revisión externa de un Claude sin contexto con el kit PARA-TU-CLAUDE.md):**
+- **Faltan empresas.** El índice «SPY» reconstruido de #286 a #296 no tiene Alphabet (CIK 1652044) ni Meta (CIK 1326801), que no están en id_cik286. Berkshire aparece sólo hasta 2020-02. La red tampoco puede pesarlas.
+- **Precios suavizados.** Los precios mensuales (precios273) son la mediana de los precios diarios de los archivos «fails-to-deliver» de la SEC. El retorno de la fila M va de la mediana de M+1 a la de M+2; por eso 2020-03 da −21 %. Suaviza la volatilidad de los dos lados por igual.
+- **Pendiente:** sumar Alphabet, Meta y Berkshire y medir contra el SPY real con cierres de mes.
