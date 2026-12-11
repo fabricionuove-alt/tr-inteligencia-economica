@@ -14,7 +14,7 @@ La red #295 es una red neuronal que reparte el peso de una cartera de acciones d
 
 | Pregunta | Archivo |
 |---|---|
-| ¿Qué tiene la cartera hoy? ¿Cuánto pesa una empresa? | `rt/cartera295.json` (tickers y pesos, datos de junio de 2026, 422 empresas) |
+| ¿Qué tiene la cartera hoy? ¿Cuánto pesa una empresa? | `rt/cartera295.json` (tickers y pesos, datos de junio de 2026, 453 empresas: las de la #295 más Alphabet, Meta y 29 que faltaban, a su peso del índice) |
 | ¿Cómo le va en vivo? | `rt/valor.csv` (fecha, valor de la cartera, lo que valdría sólo en SPY, número de empresas). Rt invierte USD 10.000 de prueba. La #295 entró el 2026-12-09; antes eran otras versiones. Ver `rt/operaciones.jsonl` y `notas/15-rt.md` |
 | Rendimiento, volatilidad, Sharpe, caídas, beta, correlación | `datos-red295/serie_mensual_295.csv`: retornos mensuales del índice SPY reconstruido (ver «honestidad») y de la red neta de costos, más la letra del Tesoro. **La prueba válida es desde 2017-01.** Los meses 2014-2016 se muestran sólo como referencia. Calculá vos con pandas |
 | Por qué funciona, explicado para alguien de finanzas | `notas/16-por-que-funciona-finanzas.md` (también en PDF) |
