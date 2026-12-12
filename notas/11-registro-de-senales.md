@@ -3157,3 +3157,10 @@ Para juzgar se usa la misma cuenta de evaluar_red: bootstrap de bloques de 6 mes
 - **Estimación final:** la atención es mejor por alrededor de 1 punto por año. Es poco, pero firme.
 - **Cartera candidata** de 40 semillas en rt/candidata312.csv.
 - **Rt no cambia sin Fabri.**
+
+#317 PRERREGISTRO (12-12): **más atención sobre la red que gana.** nn309.py con los valores por defecto reproduce nn308 exacta (2,267 = 2,267 en la prueba local de 2025). Base: atención con 40 semillas, 2017-20 = el valor que dé ev(a=2020).
+- **a)** 4 cabezas.
+- **b)** 2 capas de atención.
+- **c)** 4 cabezas y 2 capas.
+- **Regla:** 5 semillas cada una, con ensayo. Se elige en 2017-20. Si alguna supera a la base, se juzga en 2021-26 y se replica con 10 semillas nuevas antes de proponerla, como pasó con 313b.
+- #317, base de comparación fijada: atención con 40 semillas, 2017-20 **+6,38**.
