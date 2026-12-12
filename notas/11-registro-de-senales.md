@@ -2943,3 +2943,15 @@ Nada cambia en Tr/Rt sin decisión de Fabri. No se borra ni se sobreescribe nada
 - **Regla única y final:** si da ≥ +2 con p < 0,05, 302b pasa a ser candidata a reemplazar a Tr/Rt (decide Fabri). Si no, la idea contra el Nasdaq queda cerrada como «positiva, no confirmada».
 - No se prueban más variantes de λ ni de tope sobre estos años.
 - **Resultado 302e (20 semillas nuevas, λ 2):** **+3,56 [−0,67 +8,42] p 0,058**; 2021-2026 +2,19; 2024 −9,7. **No pasa** (p > 0,05). La idea contra el Nasdaq-100 queda cerrada como «positiva y estable entre corridas (+2,9 a +4,0), no confirmada». No se cambian Tr/Rt.
+
+#303 PRERREGISTRO (12-12, antes de medir). **Juntar las dos redes ya entrenadas.**
+- **Qué se junta:** cada mes, cartera = ½ la de la red que aprendió a ganarle al SPY (#297, λ 5, 5 semillas) + ½ la de la red que aprendió a ganarle al Nasdaq-100 (302e, λ 2, 20 semillas nuevas). No se entrena nada.
+- **Cómo se mide:** contra el Nasdaq-100 aprox. y contra el SPY, con costos, 2017-2026, bootstrap de bloques de 6.
+- **Regla:**
+  - pasa si contra el Nasdaq da ≥ +2 con p < 0,05;
+  - además se reporta el peor año contra el Nasdaq. La idea es que juntas pierdan menos en 2024 que cada una sola: la de SPY −?, la de Nasdaq −9,7.
+- Es una sola combinación, fija, sin probar otras mezclas.
+**Resultado #303 (12-12-2026).** Contra el Nasdaq-100: red SPY sola −0,88; red Nasdaq sola +3,56 (p 0,058); **juntas +1,36 [−1,80 +5,30] p 0,24. No pasa.**
+- Juntas son mucho más parejas: peor año −6,4 (2023), contra −14,4 y −9,7 por separado; 2024 −0,1.
+- Contra el SPY: SPY sola +5,09; juntas +7,34 [+1,97 +12,59] p 0,003; **Nasdaq sola +9,54 [+2,07 +16,96] p 0,005**, 2021-2026 +4,74, 2024 −11,6.
+- Lectura: la red Nasdaq contra el SPY ≈ Nasdaq-100 (+6,0) + lo que agrega la red (+3,6, no confirmado). No estaba preregistrada como candidata contra el SPY: queda como dato para que decida Fabri.
