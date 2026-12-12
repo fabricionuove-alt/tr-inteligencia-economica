@@ -2955,3 +2955,33 @@ Nada cambia en Tr/Rt sin decisión de Fabri. No se borra ni se sobreescribe nada
 - Juntas son mucho más parejas: peor año −6,4 (2023), contra −14,4 y −9,7 por separado; 2024 −0,1.
 - Contra el SPY: SPY sola +5,09; juntas +7,34 [+1,97 +12,59] p 0,003; **Nasdaq sola +9,54 [+2,07 +16,96] p 0,005**, 2021-2026 +4,74, 2024 −11,6.
 - Lectura: la red Nasdaq contra el SPY ≈ Nasdaq-100 (+6,0) + lo que agrega la red (+3,6, no confirmado). No estaba preregistrada como candidata contra el SPY: queda como dato para que decida Fabri.
+
+#304 PRERREGISTRO (12-12, antes de correr). **Seguir buscando ganarle al Nasdaq-100 con cambios nuevos, no de perillas ya probadas.**
+- Base: 302b (contra el Nasdaq-100, λ 2), 5 semillas, ensayo plantado primero.
+- **304a — los años recientes pesan más al aprender:** cada mes pesa 0,5^(antigüedad/3 años).
+- **304b — red el doble de ancha:** 64-32-16 en vez de 32-16-8.
+- **304c — las dos cosas juntas.**
+- **304d — promedio de todas las redes contra el Nasdaq ya entrenadas.** Son 302a, b, br, c, d y e: 55 entrenamientos con λ 2 y 5. No se elige ninguna, entran todas.
+- **Regla para cada una:** ≥ +2 contra el Nasdaq-100 con p < 0,05. Son 4 intentos: la que pase se repite con semillas nuevas antes de contar.
+
+#305 HALLAZGO Y PRERREGISTRO (12-12). **Divisiones de acciones mal corregidas en los precios.**
+- **El error:** en la cadena (mes270), una división sólo se corrige si el salto de precio del mes y el salto en la cantidad de acciones coinciden con tolerancia ±0,25 en logaritmo. Cuando el mes de la división también tiene un movimiento real grande, o la mediana mensual mezcla días de antes y de después, no se corrige.
+  - Ejemplo, Nvidia jun-2024: precio 948 → 130, acciones ×10 (s+l = 0,31).
+  - En los datos de #297 aparecen 118 filas con caídas falsas de más de 60 % en 3 meses, en 52 empresas: NVDA 2024 (hasta 4,9 % del índice), GOOGL 2022, V, MA, NFLX, CRM, CME, SHW, TTD…
+  - Todas las cifras de #286 a #304 están medidas con este error, que castiga a quien tenía esas acciones antes de la división.
+- **Corrección (cadena305.py):** el salto de acciones se redondea al tamaño estándar de división más cercano (2, 3, 4, 5, 6, 7, 8, 10, 12, 15, 20, 25, 30, 40, 50) y se aplica si el precio se mueve en sentido contrario y el resto, el movimiento real, es menor a ×1,8. Todo lo demás de la cadena queda igual. Salida en `C:/ie-cache/305`.
+- **Qué se mide después, sin elegir:**
+  1. cuántas caídas falsas quedan;
+  2. #297 (la red contra el SPY) y 302b (contra el Nasdaq-100) reentrenadas con los datos corregidos, con la misma configuración y el ensayo primero;
+  3. el Nasdaq-100 aprox. contra el SPY.
+- Se reporta todo. Tr/Rt no cambian sin Fabri.
+#305, corrección ampliada (12-12, antes de medir cualquier red):
+- **(a) Ventana de acciones corrida** (3 a 15 meses antes del salto), porque Alphabet informa la división antes de que aparezca en el precio.
+- **(b) Sin datos de acciones:** una caída a 1/k exacta (±6 %) con k ≥ 3 se toma como división (Visa 2015).
+- **(c) Precio de otro papel:** una caída de más de ×4 que vuelve a subir más de ×4 dentro de 18 meses, con neto menor a ×3, se borra. Es el caso de Meta 2021-22, que tomó el precio del fondo «META».
+#305, primeros datos medidos (12-12):
+- **Datos corregidos** (`C:/ie-cache/305`, 97.626 filas). Las caídas extremas pasan de 118 a 73 filas.
+  - NVDA 2024, GOOGL 2022, META 2021 y V 2015 quedan bien.
+  - Quedan BRK-B 2014 (A/B mezcladas), MA 2013-14 y movimientos reales (BHC, UNH, ALTABA).
+- **Nasdaq-100 aprox. contra el SPY:** +7,06 [+2,80 +11,60] p 0,0002; 2021-2026 +5,03; 2024 +4,3, antes −1,9. Antes daba +6,03.
+- **En Kaggle:** ie305s (red contra el SPY, λ 5) e ie305n (red contra el Nasdaq-100, λ 2), las dos con ensayo + real. Las libretas 304a-c usan los datos con error y se reportan sólo como referencia.
