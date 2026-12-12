@@ -3107,3 +3107,14 @@ Para juzgar se usa la misma cuenta de evaluar_red: bootstrap de bloques de 6 mes
   - **y** en 2021-26 supera a la base de 25 semillas (+4,92).
 - **Si no pasa,** 311b queda como un resultado de suerte en la búsqueda.
 - **Rt no cambia sin Fabri.**
+**#311b por año contra la base 305n (12-12):** 2017 +5,3 (base +4,8) · 2018 −3,5 (−3,0) · 2019 +8,4 (+5,4) · 2020 +12,1 (+17,5) · 2021 +16,4 (+13,4) · 2022 −6,6 (−6,7) · 2023 +14,0 (+11,9) · 2024 +4,8 (+4,7) · 2025 +10,5 (+7,0) · 2026 −1,2 (−2,3). Mejor o igual en 8 de 10 años. Todo lo que pierde en 2017-20 viene de 2020. Se espera #312 para decidir.
+**#312 resultado (12-12): CONFIRMADA.** 311b (atención entre empresas, red ×2), con 10 semillas nuevas (68401-68410), contra el Nasdaq-100 aprox.:
+- **Resultado:** **+7,71 [+1,26 +14,89] p 0,008**; 2021-26 +7,28.
+- **Por año:** 2017 +5,9, 2018 −3,4, 2019 +5,8, 2020 +25,0, 2021 +21,3, 2022 −3,1, 2023 +10,7, 2024 +4,6, 2025 +8,2, 2026 −3,5.
+- **Regla:** pasa las dos condiciones (2017-26 > +5,29 con p < 0,05, y 2021-26 > +4,92).
+- **Ojo técnico:** el kernel 312b (años 2019-22) reentrenó su copia del índice (etapa 1) con números flotantes algo distintos. Se aparta del Nasdaq 24,6 % contra 22,6 % de 305n. Es válida porque es la que usó esa red, pero mezclar redes exige promediar los logits completos (base + g), no sólo g. Mezclarlas mal daba +4,99.
+- **Mezcla correcta 311b + 312 (15 semillas):**
+  - **+7,53 p 0,006**; 2017-20 +7,55, que también le gana a la base en el tramo de elección; 2021-26 +7,51.
+  - Con costo doble (0,8 %): +7,29 p 0,007. Rotación 15 %/mes.
+- **Comparación:** Rt hoy usa 305 (25 semillas): +5,29; costo doble +5,03.
+- **Rt NO se cambia sin Fabri.** Se arma la cartera candidata 2026 para que decida.
