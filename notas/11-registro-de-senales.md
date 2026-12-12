@@ -3056,3 +3056,23 @@ Para juzgar se usa la misma cuenta de evaluar_red: bootstrap de bloques de 6 mes
 - **b) Más audacia aprendida y no impuesta después:** λ 1 en vez de 2. H3 mostró que la audacia impuesta después no se sostiene.
 - **c) Más capacidad:** red ×2 de ancho. H1 mostró que el 60 % de sus decisiones son combinaciones no lineales.
 - **Regla:** ensayo primero. Se elige en 2017-20 entre base, a, b y c, y se juzga la elegida en 2021-26 contra la base (+4,92 con 25 semillas; con 5 semillas, el valor que dé 305n en 2021-26: +5,31). Se reporta todo.
+**Salvedad que marcó Fabri (12-12): «fingiendo demencia con el 2020».** Separar en «elegir en 2017-20, juzgar en 2021-26» no borra lo que yo, Claude, ya sé de 2021-2026: que las grandes tecnológicas subieron, Nvidia, Meta, etc. Las ideas que propongo pueden venir contaminadas con ese saber, aunque la red no lo vea. La única prueba sin esa contaminación es el futuro: Rt en vivo desde el 14-12-2026, con la cartera #305 congelada (sha 783188fe…). Las cifras históricas se leen con esa salvedad.
+#308 PRERREGISTRO (12-12): **regularización (ideas de IA contra el sobreajuste).** Misma base y misma regla que #307.
+- **a) Apagar familias de datos al azar** (dropout por grupos, GDROP 0,2): que no dependa de una sola familia, como el valor de mercado, que H1 mostró dominante.
+- **b) Ruido gaussiano en las entradas** (σ 0,1, nn308.py): aumentación de datos.
+#307 parciales (12-12), contra el Nasdaq-100 aprox., ensayo / real 2017-20 / 2021-26 / 2017-26:
+- **Base 305n:** ensayo +8,28 · real +6,19 / +5,31 / +5,68.
+- **b (λ 1):** ensayo +7,76 · real +8,14 / +5,08 / +6,37 (p 0,015).
+- **c (red ×2):** ensayo +8,33 · real +4,48 / +6,04 / +5,38.
+- Falta **a**. La elección (por 2017-20) y el juicio (2021-26) se hacen cuando estén las tres.
+**#307 resultado (12-12):**
+- **a (lo reciente pesa más):** ensayo +8,02 · real +0,32 / +2,49 / +1,57. Mucho peor.
+- **Elegida por 2017-20:** b (λ 1, +8,14).
+- **Juicio 2021-26:** b da +5,08 contra +5,31 de la base. **No mejora.**
+- **Conclusión:** ni la audacia aprendida, ni la red más grande, ni pesar más lo reciente le ganan a 305n fuera de la elección.
+
+#309 PRERREGISTRO (12-12): **ranking dentro del índice.**
+- **El problema que se encontró:** las entradas venían rankeadas contra todas las empresas de la SEC. Dentro del índice, el tamaño (lv, el dato que más mira la red según H1) sólo va de 0,83 a 1. La red ve diferencias chiquitas justo donde decide.
+- **a)** Cada entrada se re-rankea entre las ~500 del índice de cada mes (nn308.py, RANGO=1), λ 2.
+- **b)** Lo mismo con λ 1.
+- **Regla:** igual que #307. Se elige en 2017-20 entre la base, a y b, y se juzga en 2021-26 contra la base (+5,31).
