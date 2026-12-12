@@ -3141,3 +3141,10 @@ Para juzgar se usa la misma cuenta de evaluar_red: bootstrap de bloques de 6 mes
 #315 PRERREGISTRO (12-12): **segunda réplica de 311b** (atención, red ×2, λ 2), con 10 semillas nuevas (SEED0 = 88400). Es para que la decisión de Fabri sobre Rt no dependa de una sola repetición.
 - **Pasa si** en 2017-26 le gana a la red de Rt (305, +5,29) con p < 0,05.
 - **Se reporta** también el promedio de las 25 semillas de atención (311b + 312 + 315), promediando logits completos.
+**#315 resultado (12-12): NO PASA.** 311b con 10 semillas nuevas (88401-88410):
+- **Resultado:** +5,18 [+0,06 +10,30] p 0,023; 2021-26 +5,08. No le gana a la red de Rt (+5,29).
+- **Por año:** 2017 +6,1, 2018 −3,2, 2019 +6,9, 2020 +11,5, 2021 +10,2, 2022 −6,4, 2023 +11,6, 2024 +4,5, 2025 +9,0, 2026 −1,8.
+- **Estimación honesta de la red con atención:** 25 semillas (311b + 312 + 315, logits completos) dan **+6,74 p 0,008**; 2021-26 +6,78; con costo doble +6,50 (p 0,012).
+- **Contra la red de Rt** (305, 25 semillas, +5,29; costo doble +5,03): la atención suma unos +1,4 por año en promedio, pero ninguna réplica sola lo asegura. Las corridas de 10 semillas dan +7,71 y +5,18.
+- **El +7,53 de #312 estaba inflado** por haber elegido la mejor corrida. Se corrige en papers y kit.
+- **Rt no cambia sin Fabri.**
