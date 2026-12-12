@@ -3131,3 +3131,9 @@ Para juzgar se usa la misma cuenta de evaluar_red: bootstrap de bloques de 6 mes
 - Por la regla se replica antes de proponerla.
 
 #314 PRERREGISTRO: **313b con 10 semillas nuevas (SEED0 = 78400)**, sólo real. Pasa si en 2017-26 supera a la base de atención (+7,53) **y** en 2021-26 supera a +7,51. Si no pasa, la mejor sigue siendo 311b + 312.
+**#314 resultado (12-12): NO PASA.** 313b (atención, red ×2, λ 1) con 10 semillas nuevas:
+- **Resultado:** +5,63 [−0,32 +11,49] p 0,033; 2021-26 +4,77.
+- **Por año:** 2017 +6,2, 2018 −3,7, 2019 +7,0, 2020 +17,8, 2021 +6,7, 2022 −5,8, 2023 +8,4, 2024 +5,3, 2025 +11,7, 2026 −0,1.
+- **Lectura:** la mejora de 313b fue suerte.
+- **Lección de ruido:** corridas de la familia «atención ×2» dan entre +5,6 y +7,7 según las semillas; las de 305 (sin atención) dan entre +5,2 y +5,7. La atención parece mejor en promedio (todas sus corridas λ 2: +6,41 y +7,71), pero la diferencia contra 305 es del orden de 1 a 2 puntos, no de 2,2 seguros.
+- **La mejor sigue siendo 311b + 312:** +7,53 con 15 semillas.
