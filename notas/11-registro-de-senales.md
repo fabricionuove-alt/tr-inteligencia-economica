@@ -3014,3 +3014,45 @@ Nada cambia en Tr/Rt sin decisión de Fabri. No se borra ni se sobreescribe nada
 - **Archivos:** rt/cartera305.json; rt.py lee cartera305.json. Al ver el sha nuevo, Rt vende la cesta #295 y compra la #305 al cierre siguiente, y lo anota en operaciones.jsonl.
 - **Tr web** (/api/ia): 212 empresas, sha 783188fe… Comprobado.
 - **Respaldos:** ia.json.antes-305 y C:/ie-cache/rt.py.antes-305.
+
+#306 PRERREGISTRO (12-12). **Por qué gana la red #305, mirado como problema de IA y no de finanzas, y cómo hacer que gane más.** Se usan las salidas guardadas de 305n + 305c (25 semillas), contra el Nasdaq-100 aprox., con costos.
+
+**Regla de no hacer trampa:** cada perilla se elige mirando sólo 2017-2020 y se juzga en 2021-2026. Ese tramo se mira una sola vez por perilla, contra la red tal cual (+4,9 aprox. en 2021-26).
+
+**Hipótesis para explicar (descriptivas, no cambian nada):**
+- **H1, qué mira:** un modelo sustituto (árbol de gradiente y lineal) que imita la salida g a partir de las 58 entradas. Se reporta cuánto de g explica (R²) y qué entradas pesan, por permutación.
+- **H2, de dónde sale la ganancia:** qué parte viene de las 10 apuestas más grandes y qué parte del resto (ablación).
+
+**Hipótesis para que gane más:**
+- **H3, poca confianza:** la red es tímida (el castigo λ·g² la frena). Se multiplica g por una temperatura T ∈ {0,5; 0,75; 1; 1,5; 2; 3}.
+- **H4, ruido en las apuestas chicas:** se dejan sólo las k mayores apuestas fuera del índice (k ∈ {5, 10, 20, 50, todas}) y el resto vuelve al peso del Nasdaq.
+- **H5, promedio de semillas:** se compara promediar 25 semillas contra 5. Si 25 gana claramente más, se prueban más.
+- **H6, suavizado en el tiempo:** promedio exponencial de las salidas de la red mes a mes (media vida de 0, 1, 2 o 3 meses), para bajar la rotación y el ruido.
+
+Para juzgar se usa la misma cuenta de evaluar_red: bootstrap de bloques de 6 meses y costos de 0,4 % de la rotación.
+#306 resultados (12-12):
+- **H1, qué mira la red.** Un árbol de gradiente que la imita explica sólo el 40 % de sus decisiones en 2022-26 (R² 0,40; lineal 0,42). El resto son combinaciones que un modelo simple no copia. Lo que más pesa al desordenarlo:
+  - valor de mercado (lv), por lejos;
+  - retorno del último mes;
+  - tamaño de activos;
+  - tendencia del ROA;
+  - salto diario máximo;
+  - margen bruto;
+  - ingresos comprometidos y diferidos sobre ventas. Se relacionan con su apuesta a favor (+0,18 y +0,38): ingresos por suscripción, tipo software.
+- **H2, de dónde sale la ganancia.** Toda viene de las 10 desviaciones más grandes del índice, contando lo que sobrepondera y lo que deja fuera: +5,42 bruto; las otras ~400, +0,13.
+- **H3, temperatura.** Elegida en 2017-20, gana T = 3 con +28,8. En 2021-26 da +1,37 contra +4,92 de la red tal cual. **No sirve:** la audacia que funcionaba antes no se sostiene.
+- **H4, sólo las k mayores apuestas a favor:** peor en 2017-20 (+4,7 contra +5,8). No sirve: también importa lo que deja fuera (AAPL, AMZN).
+- **H5, semillas:** 5 semillas +5,68 y 20 semillas +5,19. Más semillas no suma.
+- **H6, suavizado:** baja la rotación de 14 a 11 %, pero no la ganancia. No sirve.
+- **Juicio 2021-26:** la red tal cual sigue siendo la mejor (+4,92).
+
+#306 H7 PRERREGISTRO (antes de mirar): **mezcla de dos redes con objetivos distintos** (ensamble), ahora con los datos corregidos.
+- Logits = (1−α)·(base + g de 305n) + α·(base + g de 305s), α ∈ {0; 0,25; 0,5; 0,75}.
+- Se elige α en 2017-20 y se juzga en 2021-26 contra el Nasdaq-100, una sola vez.
+#306 H7 resultado: mezclar con la red contra el SPY empeora en 2017-20 (α 0,25 da +4,86, contra +5,80 de α 0). Queda α 0, la red sola. **No sirve.**
+
+#307 PRERREGISTRO (12-12): **cambios en cómo entrena la red (ideas de IA, sin tocar los datos).** Base: 305n (λ 2, contra el Nasdaq-100, datos corregidos, 5 semillas).
+- **a) Desvío de concepto:** el mundo cambia, así que se le da más peso a lo reciente (media vida de 3 años). Es nn304 con el error de #304 ya corregido.
+- **b) Más audacia aprendida y no impuesta después:** λ 1 en vez de 2. H3 mostró que la audacia impuesta después no se sostiene.
+- **c) Más capacidad:** red ×2 de ancho. H1 mostró que el 60 % de sus decisiones son combinaciones no lineales.
+- **Regla:** ensayo primero. Se elige en 2017-20 entre base, a, b y c, y se juzga la elegida en 2021-26 contra la base (+4,92 con 25 semillas; con 5 semillas, el valor que dé 305n en 2021-26: +5,31). Se reporta todo.
