@@ -3096,3 +3096,14 @@ Para juzgar se usa la misma cuenta de evaluar_red: bootstrap de bloques de 6 mes
 - **b)** λ 2 con red ×2.
 - **Regla:** igual que #307.
 **Control de costos (12-12), red 305 (25 semillas) contra el Nasdaq-100 aprox., 2017-26:** costo de 0,4 % de lo que rota da +5,29 (p 0,028); 0,8 % da +5,03 (p 0,036); 1,6 % da +4,52 (p 0,056). La rotación es de 16 % por mes. La ventaja aguanta costos dobles. No es un artefacto de costos bajos.
+**#311 resultado (12-12):**
+- **a (atención):** ensayo +8,19 · real 2017-20 +3,54 / 2021-26 +4,79 / 2017-26 +4,26.
+- **b (atención y red ×2):** ensayo +8,55 · real 2017-20 +5,60 / 2021-26 **+7,00** / 2017-26 **+6,41** (p 0,015).
+- **Por la regla, ninguna se elige:** la base da +6,19 en 2017-20, más que las dos. 311b es la mejor de la noche en 2017-26 y en 2021-26, pero eso se vio después de mirar 2021-26.
+
+#312 PRERREGISTRO (12-12, nace de mirar #311, se dice así): **replicar 311b con 10 semillas nuevas** (SEED0 = 68400), sólo real.
+- **Pasa si:**
+  - en 2017-26 supera a la base de 25 semillas (+5,29) con p < 0,05;
+  - **y** en 2021-26 supera a la base de 25 semillas (+4,92).
+- **Si no pasa,** 311b queda como un resultado de suerte en la búsqueda.
+- **Rt no cambia sin Fabri.**
