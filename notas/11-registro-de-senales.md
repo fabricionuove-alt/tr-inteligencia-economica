@@ -3118,3 +3118,8 @@ Para juzgar se usa la misma cuenta de evaluar_red: bootstrap de bloques de 6 mes
   - Con costo doble (0,8 %): +7,29 p 0,007. Rotación 15 %/mes.
 - **Comparación:** Rt hoy usa 305 (25 semillas): +5,29; costo doble +5,03.
 - **Rt NO se cambia sin Fabri.** Se arma la cartera candidata 2026 para que decida.
+
+#313 PRERREGISTRO (12-12): **¿más capacidad sobre la red con atención?** Base nueva: 311b + 312 (15 semillas), con 2017-20 +7,55, 2021-26 +7,51 y 2017-26 +7,53.
+- **a)** Atención con red ×4.
+- **b)** Atención con red ×2 y λ 1.
+- **Regla:** 5 semillas cada una, con ensayo. Se elige en 2017-20 entre la base y a/b. Si gana a o b, se juzga en 2021-26 contra +7,51 y además se exige replicarla con semillas nuevas antes de proponerla.
