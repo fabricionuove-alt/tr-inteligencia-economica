@@ -137,7 +137,7 @@ def cargar():
 def anotar(f, d): open(f, 'a', encoding='utf-8').write(json.dumps(d, ensure_ascii=False) + '\n')
 def valor_pos(t, p, f):
     a = ajustado_en(t, f); return p['monto'] * a / p['aj_compra'] if a else p['monto']
-CF = os.path.join(R, 'cartera295.json')   # desde el 9-dic-2026 a la noche: red #295 (antes cartera286.json)
+CF = os.path.join(R, 'cartera305.json')   # desde el 12-dic-2026: red #305, contra el Nasdaq (antes cartera295.json)
 def valor_base(E, f):
     """La plata quieta: el SPY o, desde el 9-dic-2026, la cartera de la red #286."""
     v = valor_pos('SPY', E['spy'], f) if E['spy'] else 0

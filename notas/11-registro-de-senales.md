@@ -3008,3 +3008,9 @@ Nada cambia en Tr/Rt sin decisión de Fabri. No se borra ni se sobreescribe nada
   - pierde en 2018, 2022 y 2026;
   - el Nasdaq-100 es una aproximación armada con los datos SEC, no el índice oficial.
 - Tr/Rt sigue con la red #295 hasta que Fabri decida.
+**Rt pasa a la red #305 (12-12, decisión de Fabri: «sí, ponela en Rt»).**
+- **Cartera:** datos/tr305_cartera_2026.csv, sha256 783188fe38b4…, 212 empresas, pesos de junio 2026, promedio de 25 semillas (5 de 305n + 20 de 305c).
+- **Principales pesos:** META 17,9 %, GOOGL 16,9 %, MSFT 16,4 %, NVDA 11,1 %, TSLA 6,9 %, AVGO 6,6 %, AAPL 5,9 %. Se aparta 37 % del Nasdaq-100 aprox.
+- **Archivos:** rt/cartera305.json; rt.py lee cartera305.json. Al ver el sha nuevo, Rt vende la cesta #295 y compra la #305 al cierre siguiente, y lo anota en operaciones.jsonl.
+- **Tr web** (/api/ia): 212 empresas, sha 783188fe… Comprobado.
+- **Respaldos:** ia.json.antes-305 y C:/ie-cache/rt.py.antes-305.
