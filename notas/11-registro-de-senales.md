@@ -3148,3 +3148,4 @@ Para juzgar se usa la misma cuenta de evaluar_red: bootstrap de bloques de 6 mes
 - **Contra la red de Rt** (305, 25 semillas, +5,29; costo doble +5,03): la atención suma unos +1,4 por año en promedio, pero ninguna réplica sola lo asegura. Las corridas de 10 semillas dan +7,71 y +5,18.
 - **El +7,53 de #312 estaba inflado** por haber elegido la mejor corrida. Se corrige en papers y kit.
 - **Rt no cambia sin Fabri.**
+**Comparación directa (12-12, mes a mes, 2017-26):** atención (25 semillas) menos la red de Rt (305, 25 semillas) da **+1,45 por año [+0,32 +2,85] p 0,003**. La atención gana en 8 de 10 años. La mejora es chica pero no parece suerte. **Rt no cambia sin Fabri.**
