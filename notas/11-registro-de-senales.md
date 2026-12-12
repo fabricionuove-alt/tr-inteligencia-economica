@@ -3137,3 +3137,7 @@ Para juzgar se usa la misma cuenta de evaluar_red: bootstrap de bloques de 6 mes
 - **Lectura:** la mejora de 313b fue suerte.
 - **Lección de ruido:** corridas de la familia «atención ×2» dan entre +5,6 y +7,7 según las semillas; las de 305 (sin atención) dan entre +5,2 y +5,7. La atención parece mejor en promedio (todas sus corridas λ 2: +6,41 y +7,71), pero la diferencia contra 305 es del orden de 1 a 2 puntos, no de 2,2 seguros.
 - **La mejor sigue siendo 311b + 312:** +7,53 con 15 semillas.
+
+#315 PRERREGISTRO (12-12): **segunda réplica de 311b** (atención, red ×2, λ 2), con 10 semillas nuevas (SEED0 = 88400). Es para que la decisión de Fabri sobre Rt no dependa de una sola repetición.
+- **Pasa si** en 2017-26 le gana a la red de Rt (305, +5,29) con p < 0,05.
+- **Se reporta** también el promedio de las 25 semillas de atención (311b + 312 + 315), promediando logits completos.
