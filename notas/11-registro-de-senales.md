@@ -2985,3 +2985,9 @@ Nada cambia en Tr/Rt sin decisión de Fabri. No se borra ni se sobreescribe nada
   - Quedan BRK-B 2014 (A/B mezcladas), MA 2013-14 y movimientos reales (BHC, UNH, ALTABA).
 - **Nasdaq-100 aprox. contra el SPY:** +7,06 [+2,80 +11,60] p 0,0002; 2021-2026 +5,03; 2024 +4,3, antes −1,9. Antes daba +6,03.
 - **En Kaggle:** ie305s (red contra el SPY, λ 5) e ie305n (red contra el Nasdaq-100, λ 2), las dos con ensayo + real. Las libretas 304a-c usan los datos con error y se reportan sólo como referencia.
+**Resultado #304 (12-12), con los datos que todavía tenían el error de divisiones; sirve sólo como referencia.**
+- **304a:** quedó idéntica a 302b (+3,98) porque `entrena()` reinicia PW y borraba el peso por antigüedad. Es un error mío, ya corregido en nn304.py. **No cuenta como prueba.**
+- **304b (red ×2):** +2,86 [−1,07 +7,48] p 0,09.
+- **304c:** en la práctica sólo red ×2, porque el mismo error anuló el peso por antigüedad: +2,32 p 0,22.
+- **304d (promedio de todas):** +2,46 p 0,11.
+- Ninguna pasa. Las cuatro se repiten con los datos corregidos de #305 sólo si la red base corregida (ie305n) no alcanza por sí sola.
