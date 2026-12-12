@@ -3095,3 +3095,4 @@ Para juzgar se usa la misma cuenta de evaluar_red: bootstrap de bloques de 6 mes
 - **a)** λ 2.
 - **b)** λ 2 con red ×2.
 - **Regla:** igual que #307.
+**Control de costos (12-12), red 305 (25 semillas) contra el Nasdaq-100 aprox., 2017-26:** costo de 0,4 % de lo que rota da +5,29 (p 0,028); 0,8 % da +5,03 (p 0,036); 1,6 % da +4,52 (p 0,056). La rotación es de 16 % por mes. La ventaja aguanta costos dobles. No es un artefacto de costos bajos.
