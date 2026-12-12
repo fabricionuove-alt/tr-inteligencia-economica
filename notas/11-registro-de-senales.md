@@ -2999,3 +2999,12 @@ Nada cambia en Tr/Rt sin decisión de Fabri. No se borra ni se sobreescribe nada
   - Ensayo: +8,28 p 0,001.
   - **Real: +5,68 [+0,34 +11,18] p 0,019**; 2021-26 +5,31; 2024 +4,7, antes −7 a −15.
 - **Preregistro #305c (confirmación, antes de verla):** la misma red 305n con 20 semillas nuevas (SEED0 = 58400), sólo real. Pasa si da más de 0 con p < 0,05. Si no pasa, 305n queda como no confirmada, igual que pasó con 302b.
+**Resultado #305c (12-12): CONFIRMADA.** La red 305n con 20 semillas nuevas (58401-58420), sólo real, contra el Nasdaq-100 aprox.:
+- **+5,19 [−0,27 +10,66] p 0,031**; 2021-26 +4,82.
+- Por año: 2017 +5,1, 2018 −3,2, 2019 +6,8, 2020 +14,2, 2021 +11,8, 2022 −7,1, 2023 +9,9, 2024 +5,4, 2025 +8,2, 2026 −3,2.
+- Pasa la regla preregistrada (más de 0 con p < 0,05).
+- **Salvedades:**
+  - el intervalo del 95 % todavía toca el cero;
+  - pierde en 2018, 2022 y 2026;
+  - el Nasdaq-100 es una aproximación armada con los datos SEC, no el índice oficial.
+- Tr/Rt sigue con la red #295 hasta que Fabri decida.
