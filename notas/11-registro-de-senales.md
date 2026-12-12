@@ -3149,3 +3149,11 @@ Para juzgar se usa la misma cuenta de evaluar_red: bootstrap de bloques de 6 mes
 - **El +7,53 de #312 estaba inflado** por haber elegido la mejor corrida. Se corrige en papers y kit.
 - **Rt no cambia sin Fabri.**
 **Comparación directa (12-12, mes a mes, 2017-26):** atención (25 semillas) menos la red de Rt (305, 25 semillas) da **+1,45 por año [+0,32 +2,85] p 0,003**. La atención gana en 8 de 10 años. La mejora es chica pero no parece suerte. **Rt no cambia sin Fabri.**
+
+#316 PRERREGISTRO (12-12): **15 semillas más de la red con atención** (311b, SEED0 = 98400), para bajar el ruido de la estimación y de la cartera candidata. No hay regla de pasa o no pasa: se reporta el promedio de las 40 semillas y la diferencia mes a mes contra la red de Rt.
+**#316 resultado (12-12):** 15 semillas nuevas (98401-98415): +5,51 p 0,021; 2021-26 +5,34.
+- **Atención con 40 semillas** (311b + 312 + 315 + 316, logits completos): **+6,35 p 0,011**; 2021-26 +6,33; con costo doble +6,11 (p 0,014).
+- **Contra la red de Rt** (305, 25 semillas), mes a mes: **+1,06 por año [+0,31 +1,94] p 0,001**; gana en 8 de 10 años.
+- **Estimación final:** la atención es mejor por alrededor de 1 punto por año. Es poco, pero firme.
+- **Cartera candidata** de 40 semillas en rt/candidata312.csv.
+- **Rt no cambia sin Fabri.**
