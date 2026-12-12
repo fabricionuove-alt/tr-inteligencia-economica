@@ -14,7 +14,7 @@ La red #295 es una red neuronal que reparte el peso de una cartera de acciones d
 
 | Pregunta | Archivo |
 |---|---|
-| ¿Qué tiene la cartera hoy? ¿Cuánto pesa una empresa? | `rt/cartera295.json` (tickers y pesos, datos de junio de 2026, 453 empresas: las de la #295 más Alphabet, Meta y 29 que faltaban, a su peso del índice) |
+| ¿Qué tiene la cartera hoy? ¿Cuánto pesa una empresa? | `rt/cartera305.json` (desde el 12-12-2026: red #305, entrenada contra el Nasdaq-100 con los precios corregidos; 212 empresas, datos de junio de 2026; las más pesadas son META 17,9 %, GOOGL 16,9 %, MSFT 16,4 % y NVDA 11,1 %). La anterior, `rt/cartera295.json` (453 empresas), queda como historia. |
 | ¿Cómo le va en vivo? | `rt/valor.csv` (fecha, valor de la cartera, lo que valdría sólo en SPY, número de empresas). Rt invierte USD 10.000 de prueba. La #295 entró el 2026-12-09; antes eran otras versiones. Ver `rt/operaciones.jsonl` y `notas/15-rt.md` |
 | Rendimiento, volatilidad, Sharpe, caídas, beta, correlación | `datos-red295/serie_mensual_295.csv`: retornos mensuales del índice SPY reconstruido (ver «honestidad») y de la red neta de costos, más la letra del Tesoro. **La prueba válida es desde 2017-01.** Los meses 2014-2016 se muestran sólo como referencia. Calculá vos con pandas |
 | Por qué funciona, explicado para alguien de finanzas | `notas/16-por-que-funciona-finanzas.md` (también en PDF) |
@@ -106,5 +106,5 @@ Con `datos-red295/salidas-295/real` tiene que dar exactamente **+8,41 [+3,26 +14
 ## Cómo trabajar
 
 1. Ante una pregunta numérica, abrí el archivo, hacé la cuenta y mostrala en una línea.
-2. Si piden algo que no se midió (otro período, otro índice, quitar una acción), calculalo sobre `serie_mensual_295.csv` o `cartera295.json` y avisá qué supuesto usaste.
+2. Si piden algo que no se midió (otro período, otro índice, quitar una acción), calculalo sobre `serie_mensual_295.csv` o `cartera305.json` y avisá qué supuesto usaste.
 3. Respuestas cortas, en el idioma de quien pregunta, y sin jerga si no la usa.
