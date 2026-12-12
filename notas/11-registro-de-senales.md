@@ -2991,3 +2991,11 @@ Nada cambia en Tr/Rt sin decisión de Fabri. No se borra ni se sobreescribe nada
 - **304c:** en la práctica sólo red ×2, porque el mismo error anuló el peso por antigüedad: +2,32 p 0,22.
 - **304d (promedio de todas):** +2,46 p 0,11.
 - Ninguna pasa. Las cuatro se repiten con los datos corregidos de #305 sólo si la red base corregida (ie305n) no alcanza por sí sola.
+**Resultado #305 (12-12), redes reentrenadas con los datos corregidos (misma configuración que #297 y 302b):**
+- **305s, contra el SPY (λ 5):**
+  - Ensayo: +12,94 p 0,0000.
+  - **Real: +4,22 [+1,17 +7,14] p 0,0018**; 2021-26 +3,05; peor año −0,8 (2022).
+- **305n, contra el Nasdaq-100 aprox. (λ 2):**
+  - Ensayo: +8,28 p 0,001.
+  - **Real: +5,68 [+0,34 +11,18] p 0,019**; 2021-26 +5,31; 2024 +4,7, antes −7 a −15.
+- **Preregistro #305c (confirmación, antes de verla):** la misma red 305n con 20 semillas nuevas (SEED0 = 58400), sólo real. Pasa si da más de 0 con p < 0,05. Si no pasa, 305n queda como no confirmada, igual que pasó con 302b.
