@@ -3123,3 +3123,11 @@ Para juzgar se usa la misma cuenta de evaluar_red: bootstrap de bloques de 6 mes
 - **a)** Atención con red ×4.
 - **b)** Atención con red ×2 y λ 1.
 - **Regla:** 5 semillas cada una, con ensayo. Se elige en 2017-20 entre la base y a/b. Si gana a o b, se juzga en 2021-26 contra +7,51 y además se exige replicarla con semillas nuevas antes de proponerla.
+**Comparación de #312 contra la red de Rt (12-12, 2017-26):** la de atención también saca casi todo de sus 10 apuestas más grandes (+7,54; el resto +0,23). Se diferencia de la red de Rt en 9,2 % de la cartera por mes, y esa diferencia rinde +2,22 por año. Es la misma idea de fondo, con apuestas grandes mejor elegidas.
+**#313 resultado (12-12):**
+- **a (atención, red ×4):** ensayo +8,12 · real 2017-20 +5,67 / 2021-26 +4,90 / 2017-26 +5,23. Peor.
+- **b (atención, red ×2, λ 1):** ensayo +9,01 · real 2017-20 **+7,76** / 2021-26 **+7,67** / 2017-26 +7,71 (p 0,014).
+- **Elegida por 2017-20:** b, por +0,21 sobre la base (+7,55). En el juicio de 2021-26 supera a +7,51 por +0,16. Son diferencias del tamaño del ruido.
+- Por la regla se replica antes de proponerla.
+
+#314 PRERREGISTRO: **313b con 10 semillas nuevas (SEED0 = 78400)**, sólo real. Pasa si en 2017-26 supera a la base de atención (+7,53) **y** en 2021-26 supera a +7,51. Si no pasa, la mejor sigue siendo 311b + 312.
