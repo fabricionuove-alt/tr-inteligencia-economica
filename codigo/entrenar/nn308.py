@@ -61,18 +61,22 @@ def etapa1(a):
     with torch.no_grad():
         for j in range(len(meses)): BASE[j] = red(X1[j]).detach()
         return float(sum(kl(j) for j in np.where(meses // 12 == a)[0]))
-ANCHO = int(os.environ.get('ANCHO', '1')); RUIDO = float(os.environ.get('RUIDO', '0')); CUR_A = 2026; HALF = float(os.environ.get('HALF', '0'))
+ANCHO = int(os.environ.get('ANCHO', '1')); RUIDO = float(os.environ.get('RUIDO', '0')); ATT = os.environ.get('ATT') == '1'; CUR_A = 2026; HALF = float(os.environ.get('HALF', '0'))
 class Red(nn.Module):
     def __init__(s):
         super().__init__(); s.k = nn.Linear(2, 1); nn.init.zeros_(s.k.weight); nn.init.zeros_(s.k.bias); s.d = nn.Dropout(.1); s.f = nn.Sequential(nn.Linear(D_IN, 32 * ANCHO), nn.LeakyReLU(), nn.Linear(32 * ANCHO, 16 * ANCHO), nn.LeakyReLU(), nn.Linear(16 * ANCHO, 8 * ANCHO), nn.LeakyReLU(), nn.Linear(8 * ANCHO, 1))
         nn.init.zeros_(s.f[-1].weight); nn.init.zeros_(s.f[-1].bias)   # arranca en el SPY exacto
+        if ATT: s.att = nn.MultiheadAttention(16 * ANCHO, 2, batch_first=True); nn.init.zeros_(s.att.out_proj.weight); nn.init.zeros_(s.att.out_proj.bias)   # #311: atención entre las empresas del mes
     def forward(s, x):
         if s.training and RUIDO > 0: x = x.clone(); x[:, :NX] = x[:, :NX] + RUIDO * torch.randn_like(x[:, :NX])   # #308: ruido en las entradas
         if s.training and GDROP > 0:   # dropout por grupos: apaga familias enteras (valor faltante .5 + marca 1)
             x = x.clone(); h = NX // 2
             for f in FAM:
                 if torch.rand(()) < GDROP: x[:, f] = .5; x[:, [h + c for c in f]] = 1.
-        return ESC * torch.tanh(s.f(torch.cat([s.d(x[:, :NX]), x[:, NX:-1]], 1)).squeeze(1) + s.k(x[:, NX + 2:NX + 4]).squeeze(1) * x[:, -1])
+        z = torch.cat([s.d(x[:, :NX]), x[:, NX:-1]], 1)
+        if ATT: h = s.f[:4](z); h = h + s.att(h[None], h[None], h[None], need_weights=False)[0][0]; fz = s.f[4:](h)
+        else: fz = s.f(z)
+        return ESC * torch.tanh(fz.squeeze(1) + s.k(x[:, NX + 2:NX + 4]).squeeze(1) * x[:, -1])
 def pesos(red, j):
     xx, w, ex, _ = MES[j]; g = red(xx).double() * LIBRE[j]; n = len(w)
     wn = torch.softmax(BASE[j] + g, 0) if FORMA == 'mult' else (lambda v: v / v.sum())(torch.relu(w + g / n))

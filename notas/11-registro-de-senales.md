@@ -3076,3 +3076,22 @@ Para juzgar se usa la misma cuenta de evaluar_red: bootstrap de bloques de 6 mes
 - **a)** Cada entrada se re-rankea entre las ~500 del índice de cada mes (nn308.py, RANGO=1), λ 2.
 - **b)** Lo mismo con λ 1.
 - **Regla:** igual que #307. Se elige en 2017-20 entre la base, a y b, y se juzga en 2021-26 contra la base (+5,31).
+- **#308a resultado (12-12):** apagar familias al azar (GDROP 0,2): ensayo +7,92 · real 2017-20 +5,12 / 2021-26 +4,44 / 2017-26 +4,72. Da menos que la base en 2017-20, así que no se elige.
+- **#308b resultado (12-12):** ruido en las entradas (σ 0,1): ensayo +9,07 · real 2017-20 +3,14 / 2021-26 +4,96 / 2017-26 +4,19. Da menos que la base en 2017-20, así que no se elige. **#308 no mejora.**
+**#309 resultado (12-12):**
+- **a (ranking dentro del índice, λ 2):** ensayo +5,49 · real 2017-20 +4,30 / 2021-26 +0,29 / 2017-26 +1,97.
+- **b (lo mismo con λ 1):** ensayo +5,42 · real +3,12 / +0,18 / +1,41.
+- **Mucho peor que la base. Lectura de IA:** le sirve saber cómo se compara cada empresa contra toda la economía, no sólo contra el índice. El rango global lleva información, por ejemplo qué tan grande es frente a todas las empresas.
+
+#310 PRERREGISTRO (12-12): **ensamble de todas las redes entrenadas contra el Nasdaq con datos corregidos.**
+- **Redes:** 305n, 305c, 307a-c, 308a-b, 309a-b (9 corridas, todas, sin elegir por resultado).
+- **Cómo se mezclan:** promedio simple de los logits (base + g).
+- **Regla:** se compara contra la base en 2017-20 y, si la supera, se juzga en 2021-26 contra +5,31.
+**#310 resultado (12-12):** ensamble de las 9 redes: ensayo +7,61 · real 2017-20 +4,84 / 2021-26 +3,87 / 2017-26 +4,27. Da menos que la base en 2017-20, así que no se elige. **No mejora.**
+
+#311 PRERREGISTRO (12-12): **atención entre empresas (arquitectura tipo transformer).**
+- **Por qué:** H2 mostró que la ganancia sale de apuestas relativas, cuál pesa más que cuál. Hasta ahora la red decide cada empresa por separado.
+- **El cambio:** se agrega una capa de atención de 2 cabezas sobre las ~500 empresas de cada mes, en la capa oculta de 16. Arranca en cero, así que empieza idéntica a la base. Sin atención, la red reproduce la base exacta: 2,592 en la prueba local de 2025.
+- **a)** λ 2.
+- **b)** λ 2 con red ×2.
+- **Regla:** igual que #307.
